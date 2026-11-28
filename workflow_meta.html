@@ -301,8 +301,8 @@
 </head>
 <body>
 
-<h1>Wiki LLM 專案 → Graph 式投影片</h1>
-<p class="subtitle">整體工作流程圖｜Wiki LLM Discovery Research Project</p>
+<h1>Wiki LLM 專案 → Graph 式投影片（v2.0 雙階段品管修正版）</h1>
+<p class="subtitle">整體工作流程圖｜新增「節點字數預算」與「渲染後幾何防超框／防碰撞驗證閘門」</p>
 
 <div class="flow">
 
@@ -420,49 +420,63 @@
   <div class="arrow short"></div>
 
   <!-- ══ 逐頁設計 ══ -->
-  <div class="section-label">Graph 生成層</div>
+  <div class="section-label">Graph 生成與雙階段驗證層（v2.0 修正）</div>
   <div class="node llm">
-    <div class="node-title"><span class="node-icon">📐</span>逐頁 Graph 設計</div>
+    <div class="node-title"><span class="node-icon">📐</span>逐頁 Graph 設計（含節點字數預算約束）</div>
     <div class="node-body">
       AI 依大綱逐頁生成：<span class="tag">節點</span> <span class="tag">箭頭</span> <span class="tag">法條標籤</span> <span class="tag">演講者備忘稿</span><br>
-      處理各頁 Graph 類型（流程圖・決策樹・時間軸・對比圖）
+      <strong>【v2.0 新增約束】</strong>單一圖形節點標題限 <code>≤ 14 字</code>；長句構成要件強制下放至下方自適應文字卡片，禁止塞入固定寬度圖框
     </div>
   </div>
   <div class="arrow short"></div>
 
-  <!-- ══ AI 品管 ══ -->
+  <!-- ══ 第一階段 AI 品管（渲染前：語義與邏輯） ══ -->
   <div class="node qc">
-    <div class="node-title"><span class="node-icon">🤖</span>AI 三層品管驗證</div>
+    <div class="node-title"><span class="node-icon">🤖</span>第一階段品管：渲染前語義與邏輯驗證</div>
     <div class="node-body">
-      <span class="tag">① 法律層</span> Rule 編號・條文引用正確性<br>
-      <span class="tag">② 圖形層</span> 箭頭邏輯・節點前後一致性<br>
-      <span class="tag">③ 視覺層</span> 對比度 WCAG AA・字體規格・留白
+      <span class="tag">① 法律層</span> Rule 編號・A/B/C 三軌法域區隔・<code>[待查證]</code> 防幻覺標記<br>
+      <span class="tag">② 圖形層</span> Slide 4 母圖程序編號對齊・因果箭頭邏輯・方框閱讀序號徽章
     </div>
   </div>
   <div class="arrow short" style="position:relative;">
-    <span class="arrow-label" style="left:14px;">未通過 → 回到逐頁設計</span>
+    <span class="arrow-label" style="left:14px;">未通過 → 退回逐頁設計</span>
   </div>
 
   <!-- ══ HTML 生成 ══ -->
-  <div class="section-label">輸出層</div>
+  <div class="section-label">原生渲染與幾何檢測層</div>
   <div class="node output">
-    <div class="node-title"><span class="node-icon">🛠️</span>HTML／CSS／SVG 生成</div>
+    <div class="node-title"><span class="node-icon">🛠️</span>HTML／CSS／SVG 混合自適應生成</div>
     <div class="node-body">
-      純原生實作・無 CDN 依賴・離線可用<br>
-      <span class="tag">鍵盤快捷鍵</span> ← → N O F　<span class="tag">演講者備忘稿抽屜</span> N 鍵
+      純原生實作・0 外部 CDN・離線可用（<span class="tag">← → N O F</span> 快捷鍵＋獨立講稿抽屜）<br>
+      <strong>【v2.0 技術升級】</strong>優先採用 <code>CSS Flexbox/Grid 自適應換行方框</code> 搭配 SVG 連接箭頭，取代固定像素座標純 SVG 長文字框
     </div>
   </div>
   <div class="arrow short"></div>
 
-  <!-- ══ 五路徑部署 ══ -->
-  <div class="node deploy">
-    <div class="node-title"><span class="node-icon">📤</span>五路徑同步部署</div>
+  <!-- ══ 第二階段 AI 品管（v2.0 新增：渲染後幾何邊界與防溢位檢測） ══ -->
+  <div class="node qc" style="border-color:#C0392B;background:#FDF2F2;">
+    <div class="node-title" style="color:#7B241C;"><span class="node-icon">📏</span>【v2.0 新增】第二階段品管：渲染後幾何與防溢位實測閘門</div>
     <div class="node-body">
+      於真實瀏覽器引擎計算 DOM／SVG <code>getBoundingClientRect()</code> 幾何邊界：<br>
+      <span class="tag">③ 視覺層</span> WCAG AA 對比度（≥ 4.5:1）・投影字級下限・畫面留白比例<br>
+      <span class="tag" style="background:#FADBD8;color:#7B241C;">④ 幾何防超框</span> 文字右界不得超出外框（<code>text.right ≤ box.right - padding</code>，0 穿框）<br>
+      <span class="tag" style="background:#FADBD8;color:#7B241C;">⑤ 防擁擠碰撞</span> 相鄰文字區塊與節點最小安全間距 <code>≥ 8px</code>（0 重疊擠壓）
+    </div>
+  </div>
+  <div class="arrow short" style="position:relative;">
+    <span class="arrow-label" style="left:14px;color:#C0392B;font-weight:700;">超框或擁擠 → 退回 HTML/SVG 重排或拆分節點</span>
+  </div>
+
+  <!-- ══ 多路徑部署 ══ -->
+  <div class="section-label">版本典藏與發布層</div>
+  <div class="node deploy">
+    <div class="node-title"><span class="node-icon">📤</span>多版本典藏與鏡像同步部署</div>
+    <div class="node-body">
+      <span class="tag">docs/presentations/vX.html</span>
       <span class="tag">docs/presentation.html</span>
-      <span class="tag">database/discovery_presentation.html</span><br>
-      <span class="tag">website/index.html</span>
-      <span class="tag">美國民事訴訟_教學簡報.html</span>
-      <span class="tag">docs/index.html 側欄連結</span>
+      <span class="tag">docs/index.html 版本中心</span><br>
+      <span class="tag">database/discovery_presentation.html</span>
+      <span class="tag">website/ 暨雙工作區鏡像</span>
     </div>
   </div>
   <div class="arrow short"></div>
