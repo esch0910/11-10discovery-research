@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-11-28（新增 V2.0 教學簡報：成文法規與實務運作 Graph 圖譜版）
+- **新增：** `docs/presentations/presentation-v2-regulations-and-practice.html`（共 24 頁純原生 HTML5 + CSS3 + Inline SVG 教學投影片，0 外部 CDN，內建 `N` 鍵演講者講稿抽屜與 `O` 鍵總覽網格）。
+- **同步：** 更新最新版簡報直達入口 `docs/presentation.html`、`database/discovery_presentation.html`、`docs/index.html` 簡報版本中心、`website/` 及 `discovery-research-initial-structure/` 雙工作區鏡像，並推送至 GitHub Pages。
+
 ## 2026-11-28（Wiki v2.0 全面升級：九大核心文獻與跨學科知識庫重構）
 - **變更：** 全面改寫 `docs/index.html`、`docs/css/style.css`、`docs/js/main.js` 與 `README.md`，徹底移除舊版首頁「三份資料（A/B/C）」過時描述。
 - **新增：**
