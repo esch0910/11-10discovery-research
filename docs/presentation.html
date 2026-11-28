@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美國民事訴訟證據開示程序 (Civil Discovery) 完整教學簡報</title>
+  <style>
+    :root {
+      /* Warm Cream / Off-White Academic Background */
+      --bg-primary: #FAF8F5;
+      --bg-secondary: #F3EFE7;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FDFBF7;
+      
+      /* Typography & Neutrals */
+      --text-main: #0F172A;      /* Deep Slate/Navy Charcoal for high contrast */
+      --text-muted: #475569;     /* Slate Muted */
+      --text-light: #64748B;
+      --border-color: #E5DFD5;   /* Warm Gray Border */
+      --border-card: #ECE7DE;
+      
+      /* Brand Accents */
+      --brand-navy: #1E293B;
+      --brand-indigo: #4F46E5;
+      --brand-blue: #2563EB;
+      
+      /* Roadmap Red/Green Status Indicators (Version B Integration) */
+      --status-green: #059669;
+      --status-green-bg: #ECFDF5;
+      --status-green-border: #A7F3D0;
+      
+      --status-red: #DC2626;
+      --status-red-bg: #FEF2F2;
+      --status-red-border: #FECACA;
+      
+      --status-amber: #D97706;
+      --status-amber-bg: #FFFBEB;
+      --status-amber-border: #FDE68A;
+      
+      --status-blue: #2563EB;
+      --status-blue-bg: #EFF6FF;
+      --status-blue-border: #BFDBFE;
+      
+      --status-purple: #7C3AED;
+      --status-purple-bg: #F5F3FF;
+      --status-purple-border: #DDD6FE;
+
+      /* Shadows & Transitions */
+      --shadow-sm: 0 1px 3px rgba(44, 40, 35, 0.04);
+      --shadow-card: 0 4px 16px -2px rgba(44, 40, 35, 0.06), 0 2px 6px -1px rgba(44, 40, 35, 0.03);
+      --shadow-hover: 0 12px 28px -4px rgba(44, 40, 35, 0.1), 0 4px 10px -2px rgba(44, 40, 35, 0.05);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Typography Stack */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-serif: "Songti TC", "Noto Serif TC", "Source Han Serif TC", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Global Progress Bar */
+    #progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(229, 223, 213, 0.6);
+      z-index: 1000;
+    }
+
+    #progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-indigo), var(--status-blue), var(--status-green));
+      transition: width 0.3s ease;
+    }
+
+    /* Header Nav */
+    header {
+      position: fixed;
+      top: 4px;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 900;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .header-badge {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-color);
+    }
+
+    .nav-chapters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-chapter-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .nav-chapter-btn:hover {
+      color: var(--text-main);
+      background: rgba(243, 239, 231, 0.8);
+      border-color: var(--border-color);
+    }
+
+    .nav-chapter-btn.active {
+      color: var(--brand-blue);
+      background: var(--status-blue-bg);
+      border-color: var(--status-blue-border);
+      font-weight: 700;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+    }
+
+    .control-btn:hover {
+      color: var(--text-main);
+      background: #FDFBF7;
+      border-color: #D5CEBF;
+      transform: translateY(-1px);
+    }
+
+    .control-btn.active {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      border-color: var(--brand-navy);
+    }
+
+    /* Presentation Viewport */
+    #presentation-viewport {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - 60px);
+      margin-top: 60px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 24px 60px 80px 60px;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.99) translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      user-select: text;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) translateY(0);
+      z-index: 10;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #D5CEBF;
+      border-radius: 3px;
+    }
+
+    /* Clean, Elegant Slide Header (Minimalist & Uncluttered) */
+/* Card Order & Relationship Badges */
+.card-order-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--brand-blue);
+  border: 1px solid var(--border-color);
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+}
+
+.badge-step {
+  background: var(--status-blue-bg);
+  color: var(--brand-blue);
+  border-color: var(--status-blue-border);
+}
+
+.badge-contrast {
+  background: var(--status-purple-bg);
+  color: var(--status-purple);
+  border-color: var(--status-purple-border);
+}
+
+.badge-flow {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+  border-color: var(--status-green-border);
+}
+
+.badge-warn {
+  background: var(--status-amber-bg);
+  color: var(--status-amber);
+  border-color: var(--status-amber-border);
+}
+
+.card-flow-arrow {
+  color: var(--brand-blue);
+  font-weight: 800;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+    .slide-header-box {
+  margin-bottom: 26px;
+}
+
+.slide-kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slide-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+}
+
+    .slide-header-box {
+      margin-bottom: 24px;
+    }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      color: var(--brand-navy);
+    }
+
+    .slide-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      max-width: 1000px;
+      line-height: 1.6;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    /* Floating White Card (Minimalist Cream Theme) */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: #DCD6CC;
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-body {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .card-body p {
+      margin-bottom: 12px;
+    }
+
+    .card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Pill Badges (Roadmap Red/Green/Amber/Blue) */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      background: var(--status-green-bg);
+      color: var(--status-green);
+      border: 1px solid var(--status-green-border);
+    }
+
+    .pill-red {
+      background: var(--status-red-bg);
+      color: var(--status-red);
+      border: 1px solid var(--status-red-border);
+    }
+
+    .pill-amber {
+      background: var(--status-amber-bg);
+      color: var(--status-amber);
+      border: 1px solid var(--status-amber-border);
+    }
+
+    .pill-blue {
+      background: var(--status-blue-bg);
+      color: var(--status-blue);
+      border: 1px solid var(--status-blue-border);
+    }
+
+    .pill-purple {
+      background: var(--status-purple-bg);
+      color: var(--status-purple);
+      border: 1px solid var(--status-purple-border);
+    }
+
+    .pill-gray {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Highlight Key Lists in Cards */
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .point-bullet {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .point-item strong {
+      color: var(--brand-navy);
+      font-weight: 700;
+    }
+
+    /* Alert / Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 14px;
+    }
+
+    .callout-green {
+      background: var(--status-green-bg);
+      border: 1px solid var(--status-green-border);
+      color: #065F46;
+    }
+
+    .callout-red {
+      background: var(--status-red-bg);
+      border: 1px solid var(--status-red-border);
+      color: #991B1B;
+    }
+
+    .callout-amber {
+      background: var(--status-amber-bg);
+      border: 1px solid var(--status-amber-border);
+      color: #92400E;
+    }
+
+    .callout-blue {
+      background: var(--status-blue-bg);
+      border: 1px solid var(--status-blue-border);
+      color: #1E40AF;
+    }
+
+    /* Slide 4 Special: Full Horizontal Roadmap Layout */
+    .roadmap-full-container {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+    }
+
+    .roadmap-track {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      min-width: 1050px;
+      position: relative;
+    }
+
+    .roadmap-card-node {
+      flex: 1;
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .roadmap-card-node:hover {
+      background: #FFFFFF;
+      border-color: var(--brand-blue);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .roadmap-node-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-node-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .roadmap-node-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 6px;
+    }
+
+    .roadmap-node-rule {
+      font-size: 0.8rem;
+      color: var(--brand-blue);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-node-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .roadmap-node-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Comparison Table / Box */
+    .compare-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .compare-col {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-header {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Interactive Quiz */
+    .quiz-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-option {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .quiz-option:hover {
+      background: #FFFFFF;
+      border-color: var(--brand-blue);
+      transform: translateX(3px);
+    }
+
+    .quiz-option.correct {
+      background: var(--status-green-bg);
+      border-color: var(--status-green);
+      color: #065F46;
+      font-weight: 700;
+    }
+
+    .quiz-option.wrong {
+      background: var(--status-red-bg);
+      border-color: var(--status-red);
+      color: #991B1B;
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer Presentation Controls */
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 52px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 900;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .slide-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+    }
+
+    .slide-counter span.current {
+      color: var(--brand-blue);
+      font-size: 1rem;
+    }
+
+    .footer-hints {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .footer-hints kbd {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-arrow-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      color: var(--brand-navy);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      background: var(--bg-secondary);
+      border-color: #D5CEBF;
+      transform: translateY(-1px);
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Speaker Notes Drawer (Side Panel) */
+    #speaker-notes-panel {
+      position: fixed;
+      top: 60px;
+      right: -450px;
+      width: 440px;
+      height: calc(100vh - 112px);
+      background: #FFFFFF;
+      border-left: 1px solid var(--border-color);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+      z-index: 950;
+      transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #speaker-notes-panel.open {
+      right: 0;
+    }
+
+    .notes-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card-subtle);
+    }
+
+    .notes-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notes-close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .notes-content {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    /* Overview Modal (Grid View) */
+    #overview-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(14px);
+      z-index: 1100;
+      display: none;
+      flex-direction: column;
+      padding: 30px 50px;
+    }
+
+    #overview-modal.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .overview-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+
+    .overview-search {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 16px;
+      width: 320px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 10px;
+    }
+
+    .overview-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .overview-card:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .overview-card.active {
+      border-color: var(--brand-blue);
+      background: var(--status-blue-bg);
+      outline: 2px solid var(--brand-blue);
+    }
+
+    .overview-card-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 6px;
+    }
+
+    .overview-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .overview-card-snippet {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Bar -->
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <div class="header-logo">
+        <span>🏛️ Discovery Research</span>
+        <span class="header-badge">FRCP 26–37</span>
+      </div>
+      <div class="header-divider"></div>
+      <nav class="nav-chapters">
+        <button class="nav-chapter-btn" onclick="goToSlide(1)">一、總論與架構</button>
+        <button class="nav-chapter-btn" onclick="goToSlide(4)">二、程序路線圖</button>
+        <button class="nav-chapter-btn" onclick="goToSlide(9)">三、五大取證工具</button>
+        <button class="nav-chapter-btn" onclick="goToSlide(15)">四、E-Discovery 與判例</button>
+        <button class="nav-chapter-btn" onclick="goToSlide(19)">五、爭議制裁與審前</button>
+        <button class="nav-chapter-btn" onclick="goToSlide(23)">六、民刑比較與實務測驗</button>
+      </nav>
+    </div>
+
+    <div class="header-controls">
+      <button class="control-btn" id="btn-notes" onclick="toggleSpeakerNotes()" title="演講者備忘筆記 (N)">
+        <span>📝</span> 講稿筆記 <kbd>N</kbd>
+      </button>
+      <button class="control-btn" onclick="toggleOverview()" title="幻燈片總覽與速查 (O)">
+        <span>🗂️</span> 總覽 <kbd>O</kbd>
+      </button>
+      <button class="control-btn" onclick="toggleFullscreen()" title="全螢幕切換 (F)">
+        <span>⛶</span> 全螢幕 <kbd>F</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Presentation Viewport -->
+  <main id="presentation-viewport">
+
+    <!-- SLIDE 1: 封面 -->
+    <section class="slide active" id="slide-1" data-chapter="1">
+      <div class="slide-header-box" style="margin-top: 40px; text-align: center;">
+        <div class="slide-kicker">⚖️ 美國聯邦民事訴訟法實務專題</div>
+        <h1 class="slide-title" style="font-size: 3.2rem; margin: 16px 0; color: #0F172A; letter-spacing: -1px;">
+          美國民事訴訟之證據開示程序
+        </h1>
+        <p class="slide-subtitle" style="font-size: 1.35rem; margin: 0 auto 30px auto; max-width: 800px; color: #475569;">
+          Civil Discovery Under the Federal Rules of Civil Procedure (Rules 26–37)
+        </p>
+      </div>
+
+      <div class="grid-3" style="max-width: 1050px; margin: 0 auto 35px auto;">
+        <div class="card" style="text-align: center; padding: 24px;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">📜</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: var(--brand-navy); margin-bottom: 6px;">最新 2025/12 法典規範</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted);">奠基於官方 Committee Print No. 4 嚴謹條文，掌握現代 proportionality 比例原則</div>
+        </div>
+        <div class="card" style="text-align: center; padding: 24px;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🗺️</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: var(--brand-navy); margin-bottom: 6px;">橫向里程碑路線圖</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted);">從 Rule 26(f) 規劃、初始揭露到審前名單，以視覺化節點掌握完整程序鏈條</div>
+        </div>
+        <div class="card" style="text-align: center; padding: 24px;">
+          <div style="font-size: 2rem; margin-bottom: 8px;">💻</div>
+          <div style="font-weight: 700; font-size: 1.1rem; color: var(--brand-navy); margin-bottom: 6px;">E-Discovery 科技法學</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted);">解析 Zubulake 費用移轉七要素、訴訟保留、FRE 502 特權挽回與 Rule 37(e) 滅失制裁</div>
+        </div>
+      </div>
+
+      <div style="text-align: center; color: var(--text-light); font-size: 0.95rem;">
+        <span>講師導讀：使用方向鍵 <kbd>→</kbd> 或點選下方箭頭翻頁 ｜ 按 <kbd>N</kbd> 可展開即時演講備忘稿</span>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【本頁開場演講建議】</strong></p>
+        <p>各位同仁/同學好，今天我們要深入探討美國民事訴訟中最核心、耗時最長、對案情勝負具備決定性影響的「證據開示程序（Discovery）」。</p>
+        <p>本教材以美國聯邦民事訴訟規則（FRCP）第 26 至 37 條為核心骨幹，結合美國國會司法委員會 2025/2026 最新官方條文、電子開示（E-Discovery）經典判例，並融入刑事證據開示的比較法視野，帶大家一覽現代訴訟攻防的全貌。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: 制度本質與核心哲學 -->
+    <section class="slide" id="slide-2" data-chapter="1">
+      <div class="slide-header-box">
+        <div class="slide-kicker">制度導論 · 立法目的與核心價值</div>
+        <h2 class="slide-title">為什麼需要 Discovery？反突襲與真實發現</h2>
+        <p class="slide-subtitle">
+          從傳統普通法的「審判伏擊（Trial by Ambush）」到 1938 年 FRCP 確立的「卡牌開誠布公（Cards on the Table）」
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">核心宗旨</span>🎯 FRCP Rule 1 法定三要素</span>
+            <span class="pill pill-green">最高立法指令</span>
+          </div>
+          <div class="card-body">
+            <p>《聯邦民事訴訟規則》第一條（Rule 1）開宗明義宣示，民訴規則之解釋與實施必須達成三大目標：</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>公正（Just）：</strong>保障實體正義，避免因資訊壟斷或財力懸殊而掩蓋案件真實。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-blue);"></span>
+                <div><strong>迅速（Speedy）：</strong>在審判前充分釐清爭點，促成合理的和解（Settlement），避免耗費冗長法庭審理。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>經濟（Inexpensive）：</strong>2015 年修正案特別強調，當事人與法院共同負有「控制開支比例（Proportionality）」的法定責任。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">制度轉移</span>⚔️ 審前對抗模式典範演進</span>
+            <span class="pill pill-blue">歷史演進</span>
+          </div>
+          <div class="card-body">
+            <div style="background: var(--bg-card-subtle); border-radius: 10px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--border-card);">
+              <div style="font-weight: 700; color: var(--status-red); margin-bottom: 4px;">❌ 1938 年以前：突襲式審判（Trial by Ambush）</div>
+              <div style="font-size: 0.95rem; color: var(--text-muted);">原被告將關鍵證據密藏至開庭當天突擊對造，勝負取決於律師的戰術狡黠與表演技巧，實質正義淪為運氣。</div>
+            </div>
+            <div style="background: var(--status-green-bg); border-radius: 10px; padding: 14px; border: 1px solid var(--status-green-border);">
+              <div style="font-weight: 700; color: var(--status-green); margin-bottom: 4px;">✓ 1938 年以後：攤開底牌（Cards on the Table）</div>
+              <div style="font-size: 0.95rem; color: #065F46;">雙方於審前互相開示手頭所有相關事證。進入法庭時「沒有任何驚喜（No Surprises）」，使評斷回歸客觀證據本質。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue">
+        <span>💡</span>
+        <div>
+          <strong>實務關鍵洞察：</strong>在美國聯邦法院，超過 <strong>95%</strong> 的民事案件在進入陪審團審判前就已透過和解（Settlement）或簡易判決（Summary Judgment, Rule 56）終結。決定和解金額或勝敗的關鍵，往往就在於 Discovery 階段取得的致命文件與證言！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請強調 1938 年是美國民訴的分水嶺，在此之前是普通法傳統的「運動競賽觀（Sporting Theory of Justice）」，大家比的是藏牌；1938 年制定 FRCP 後，完全轉向全透明的證據開示。</p>
+        <p>2. 注意 2015 年修法對 Rule 1 的增修：明確要求當事人（Parties）本身也必須共同確保訴訟是 inexpensive 的，這呼應了後續 Rule 26(b)(1) 的 proportionality 改革。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: 規範淵源與三大核心資料 -->
+    <section class="slide" id="slide-3" data-chapter="1">
+      <div class="slide-header-box">
+        <div class="slide-kicker">文獻淵源 · 最新官方規範與權威來源</div>
+        <h2 class="slide-title">研究規範依據與三大權威來源架構</h2>
+        <p class="slide-subtitle">
+          嚴謹區分官方規範、刑事對照與學術判例見解，杜絕未經查證之推論，構建高可信度法學體系
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--brand-blue);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">來源 01</span>最新官方民訴法典</span>
+            <span class="pill pill-blue">法規基準</span>
+          </div>
+          <div class="card-body">
+            <p><strong>U.S. House Committee on the Judiciary</strong></p>
+            <p>《Federal Rules of Civil Procedure》Committee Print No. 4, 119th Cong.（截至 2025 年 12 月 1 日生效修正版）。</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet"></span><div>提供 Rules 26–37、16、45 現行權威文字。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div>掌握 2015 比例原則及 2025 最新排程規範。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-amber);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">來源 02</span>刑事證據開示對照</span>
+            <span class="pill pill-amber">比較法視野</span>
+          </div>
+          <div class="card-body">
+            <p><strong>殷玉龍檢察官（2014）</strong></p>
+            <p>〈美國證據開示制度簡介〉，深入探討刑事程序之揭露機制。</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div>憲法第 5/14 修正案 Due Process 基礎。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div>Brady Rule 檢方有利事證開示義務與 Jencks Act 證人陳述。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div>凸顯民事與刑事開示範圍之根本差異。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-green);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">來源 03</span>ESI 判例法理與實務</span>
+            <span class="pill pill-green">判例實務</span>
+          </div>
+          <div class="card-body">
+            <p><strong>楊佩文碩士論文（國立交通大學）</strong></p>
+            <p>《美國聯邦民事訴訟程序法有關證據開示程序之研究——以電子化儲存資訊為中心》。</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div>解析 Zubulake 案費用移轉 7 大要素。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div>分析合理取得性（Reasonably Accessible）雙層架構。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div>爬梳 Litigation Hold 訴訟保留實務運作。</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <span>⚠️</span>
+        <div>
+          <strong>學術嚴謹性備忘：</strong>來源 A 僅含最新法典文字，不收錄個案判決；判例主要援引自來源 C 之爬梳。各聯邦地方法院（District Courts）之裁判見解不得直接推定為全聯邦通用規則，引用時均忠實標示適用脈絡與審級。
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>本專報遵循專案 CLAUDE.md 之嚴格查證要求：三份資料來源不混淆。特別注意：現行 FRCP 採用 2025 年最新文字；如果引用到 2006 年舊版條文（例如楊佩文碩論中引用的 2006 年版舊 Rule 37(f)），我們會特別標示與現行 Rule 37(e) 的標準差異，避免舊法新用。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: 全景橫向里程碑路線圖 (Roadmap Infographic) -->
+    <section class="slide" id="slide-4" data-chapter="2">
+      <div class="slide-header-box">
+        <div class="slide-kicker">核心地圖 · Discovery 七大程序全景總覽</div>
+        <h2 class="slide-title">Discovery 7 大程序橫向里程碑路線圖</h2>
+        <p class="slide-subtitle">
+          橫跨起訴後至審判前的完整操作時程：綠標為合規通過條件，紅標為違規制裁風險
+        </p>
+      </div>
+
+      <div class="roadmap-full-container">
+        <div class="roadmap-track">
+          <!-- Node 1 -->
+          <div class="roadmap-card-node" onclick="goToSlide(5)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">1</span>
+              <span class="pill pill-blue">起訴後</span>
+            </div>
+            <div class="roadmap-node-title">規劃會議</div>
+            <div class="roadmap-node-rule">Rule 26(f) & 16(b)</div>
+            <div class="roadmap-node-desc">律師間 Conference，14日內提交開示計畫報告。法官發出排程命令。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 提前 21 天協商</span>
+              <span class="pill pill-red">! 未參與將遭懲處</span>
+            </div>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="roadmap-card-node" onclick="goToSlide(6)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">2</span>
+              <span class="pill pill-blue">會後14天</span>
+            </div>
+            <div class="roadmap-node-title">初始揭露</div>
+            <div class="roadmap-node-rule">Rule 26(a)(1)</div>
+            <div class="roadmap-node-desc">不待請求，主動交付證人、文件、損害計算與保險契約。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 主動強制提供</span>
+              <span class="pill pill-red">! 未揭露將遭排除</span>
+            </div>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="roadmap-card-node" onclick="goToSlide(7)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">3</span>
+              <span class="pill pill-blue">界定門檻</span>
+            </div>
+            <div class="roadmap-node-title">範圍與比例</div>
+            <div class="roadmap-node-rule">Rule 26(b)(1)</div>
+            <div class="roadmap-node-desc">非特權、與主張抗辯相關、且符合比例原則（Proportional）。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 六大比例考量</span>
+              <span class="pill pill-amber">▲ 雙層取得性審查</span>
+            </div>
+          </div>
+
+          <!-- Node 4 -->
+          <div class="roadmap-card-node" onclick="goToSlide(9)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">4</span>
+              <span class="pill pill-blue">全面取證</span>
+            </div>
+            <div class="roadmap-node-title">五大工具</div>
+            <div class="roadmap-node-rule">Rules 27–36, 45</div>
+            <div class="roadmap-node-desc">錄取證言、書面質詢(25題)、提出請求(30天)、身心檢查、自認。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 30(b)(6)組織證言</span>
+              <span class="pill pill-amber">▲ 第三人 Rule 45 傳票</span>
+            </div>
+          </div>
+
+          <!-- Node 5 -->
+          <div class="roadmap-card-node" onclick="goToSlide(19)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">5</span>
+              <span class="pill pill-amber">爭端處理</span>
+            </div>
+            <div class="roadmap-node-title">爭端與命令</div>
+            <div class="roadmap-node-rule">Rule 26(c) & 37(a)</div>
+            <div class="roadmap-node-desc">聲請保護令防過當；拒不配合則聲請強制命令（Motion to Compel）。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 先行善意協商證明</span>
+              <span class="pill pill-red">! 敗方負擔律師費</span>
+            </div>
+          </div>
+
+          <!-- Node 6 -->
+          <div class="roadmap-card-node" onclick="goToSlide(20)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">6</span>
+              <span class="pill pill-red">持續義務</span>
+            </div>
+            <div class="roadmap-node-title">補充與制裁</div>
+            <div class="roadmap-node-rule">Rule 26(e) & 37(b-f)</div>
+            <div class="roadmap-node-desc">適時更正資訊；違規面臨視為事實、駁回訴訟；ESI 滅失救濟。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 及時適當補充</span>
+              <span class="pill pill-red">! 37(e)意圖滅失重罰</span>
+            </div>
+          </div>
+
+          <!-- Node 7 -->
+          <div class="roadmap-card-node" onclick="goToSlide(22)">
+            <div class="roadmap-node-badge">
+              <span class="roadmap-node-num">7</span>
+              <span class="pill pill-blue">開庭倒數</span>
+            </div>
+            <div class="roadmap-node-title">審前終局</div>
+            <div class="roadmap-node-rule">Rule 26(a)(2)–(3)</div>
+            <div class="roadmap-node-desc">審判前 90 天專家報告；前 30 天證人與證物最終清冊；14天異議。</div>
+            <div class="roadmap-node-tags">
+              <span class="pill pill-green">✓ 專家完整簽署報告</span>
+              <span class="pill pill-red">! 未列入禁止使用</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px; text-align: center; color: var(--text-muted); font-size: 0.95rem;">
+        👉 點選上方任意階段卡片，可直接跳轉至該專題詳解；亦可依序向後導覽。
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>這張路線圖是整個民事訴訟 Discovery 的靈魂！請向聽眾說明：</p>
+        <p>1. 這不是單純法條列表，而是嚴格的時序推進（Chronological sequence）。</p>
+        <p>2. 注意各階段的法定日數：Rule 26(f) 排程會議前至少 21 天召開、會後 14 天提報告；Rule 16(b) 被告送達後 90 天或出庭後 60 天內法官下命令；書面質詢與提出請求 30 天內答覆；審前揭露審判前 30 天。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 第一階段・訴訟規劃會議 -->
+    <section class="slide" id="slide-5" data-chapter="2">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 1】規劃會議 · Rule 26(f) 律師協商與 Rule 16(b) 排程</div>
+        <h2 class="slide-title">Rule 26(f) 律師協商會議與 Rule 16(b) 排程命令</h2>
+        <p class="slide-subtitle">
+          Discovery 不得擅自展開！必須先透過當事人會商，並由承審法官下達法定排程命令確立遊戲規則
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">步驟 ① 先行召開</span>🤝 Rule 26(f) 律師協商會議</span>
+            <span class="pill pill-green">律師自主</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>法定期限：</strong>當事人律師必須在排程會議（Scheduling Conference）或排程命令到期前<strong>至少 21 天</strong>召開會商。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>商討四大核心議題：</strong>
+                  <div style="font-size: 0.95rem; margin-top: 4px; color: var(--text-muted);">
+                    ① 促成和解可能性；② 初始揭露之安排；③ <strong>電子資訊（ESI）之保存與格式協商</strong>；④ 特權主張與 FRE 502 Clawback 協議。
+                  </div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>提交書面報告：</strong>會後 <strong>14 天內</strong>，雙方必須共同向法院提交正式的「Discovery Plan（證據開示計畫書）」。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">步驟 ② 銜接核發</span>⚖️ Rule 16(b) 法官排程命令</span>
+            <span class="pill pill-blue">司法控管</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>核發時限：</strong>法官原則上應於<strong>被告送達後 90 天</strong>或<strong>被告出庭後 60 天</strong>（取較早者）內發出排程命令。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>強制約束事項（Rule 16(b)(3)(A)）：</strong>
+                  <div style="font-size: 0.95rem; margin-top: 4px; color: var(--text-muted);">
+                    必須明確限定：追加當事人、修正訴狀、<strong>完成 Discovery 之截止期限（Discovery Cut-off）</strong>與提出動議的時間。
+                  </div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>修改門檻極高：</strong>排程命令一旦核發，非經證明 <strong>Good Cause（正當事由）</strong>並獲法官許可，不得任意變更！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-red">
+        <span>🛑</span>
+        <div>
+          <strong>開示凍結原則（Rule 26(d)(1) Discovery Moratorium）：</strong>在當事人完成 Rule 26(f) 會商前，任何一方<strong>不得</strong>向對造發送任何正式開示請求（唯一的例外為 Rule 26(d)(2) 容許起訴 21 天後提早遞送 Rule 34 文件請求，但答覆期限仍自 26(f) 會後才起算）。
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請提醒學生：很多新手律師一立案就想立刻發 Interrogatories 或 Deposition，這是嚴重的程序違規！Rule 26(d)(1) 設下了 Moratorium（暫停期），必須先開 26(f) 會商。</p>
+        <p>2. Rule 16(b) 的排程命令非常嚴格。如果錯過了 Discovery Cut-off 日期，後續想再取證或提交專家報告，通常會被法院駁回，造成訴訟嚴重失利。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: 第二階段・初始揭露義務 -->
+    <section class="slide" id="slide-6" data-chapter="2">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 2】初始揭露 · Rule 26(a)(1) 法定主動交付義務</div>
+        <h2 class="slide-title">Rule 26(a)(1) 初始揭露義務：不待請求即須交付</h2>
+        <p class="slide-subtitle">
+          訴訟啟動時的強制攤牌：當事人無須等待對造提出請求，即負有法定義務主動提供四大基本資訊
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card" style="border-top: 3px solid var(--brand-blue);">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">👤</div>
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-step">項目 01</span>關鍵證人名冊</div>
+          <div style="font-size: 0.88rem; color: var(--brand-blue); font-weight: 600; margin-bottom: 8px;">Rule 26(a)(1)(A)(i)</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+            持有可支持己方主張或抗辯資訊之個人姓名、地址及電話，並敘明其所知事項主題。
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 3px solid var(--status-green);">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">📄</div>
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-step">項目 02</span>相關文件與 ESI</div>
+          <div style="font-size: 0.88rem; color: var(--status-green); font-weight: 600; margin-bottom: 8px;">Rule 26(a)(1)(A)(ii)</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+            提供由己方持有或掌控、可能用以支持己方主張或抗辯之所有文件、電子檔案與有形物之影本或描述。
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 3px solid var(--status-amber);">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">💰</div>
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-step">項目 03</span>損害計算清冊</div>
+          <div style="font-size: 0.88rem; color: var(--status-amber); font-weight: 600; margin-bottom: 8px;">Rule 26(a)(1)(A)(iii)</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+            請求賠償方必須提供各項請求之詳細計算方式，並提供作為計算依據之未受特權保護之單據與資料。
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 3px solid var(--status-purple);">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">🛡️</div>
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-step">項目 04</span>責任保險合約</div>
+          <div style="font-size: 0.88rem; color: var(--status-purple); font-weight: 600; margin-bottom: 8px;">Rule 26(a)(1)(A)(iv)</div>
+          <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+            提供可能用以清償全部或部分判決賠償、或負擔訴訟防衛費用之任何保險契約，以利評估和解。
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card" style="padding: 18px 22px;">
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--brand-navy); margin-bottom: 6px;">
+            <span class="card-order-badge badge-flow">時效要件</span>⏰ 履行時限與例外豁免
+          </div>
+          <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+            <strong>原則時限：</strong>於 Rule 26(f) 會商時或會後 <strong>14 天內</strong> 交付（26(a)(1)(C)）。<br>
+            <strong>法定豁免案件（26(a)(1)(B)）：</strong>行政機關處分審查、人身保護令（Habeas Corpus）、扣押拍賣、沒收執行等非典型民事訴訟，免除初始揭露義務。
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px 22px; border-left: 4px solid var(--status-red);">
+          <div style="font-weight: 700; font-size: 1.05rem; color: var(--status-red); margin-bottom: 6px;">
+            <span class="card-order-badge badge-warn">違規效果</span>⚠️ Rule 37(c)(1) 自動排除法則
+          </div>
+          <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+            當事人若隱匿未在此階段或後續補充中提供該證人或資料，<strong>在後續的簡易判決動議或陪審團審判中，將被自動剝奪使用該證據之權利</strong>，除非有 Substantial Justification（重大正當理由）或屬 Harmless（無實質損害）！
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請注意 26(a)(1)(A)(i) 和 (ii) 的關鍵限制文字：「that the disclosing party may use to support its claims or defenses」——這表示初始揭露只要求你交出「你自己打算拿來支持自己的有利資料」，你不需要在第一天就主動雙手奉上「對你自己不利」的黑資料（但對方後續透過 Rule 33/34 可以主動要）。</p>
+        <p>2. 特別強調保險契約：許多人會問保險明明不能在陪審團面前作為證據，為什麼一定要開示？這是因為掌握被告的保險額度是評估和解底線最重要的關鍵。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: 第三階段・開示範圍與比例原則 -->
+    <section class="slide" id="slide-7" data-chapter="2">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 3】範圍與比例 · Rule 26(b)(1) 開示界限與六大比例原則</div>
+        <h2 class="slide-title">Rule 26(b)(1) 開示範圍與 2015 比例原則革新</h2>
+        <p class="slide-subtitle">
+          終結捕風捉影（Fishing Expedition）：不可開示無邊無際的資料，取證必須與案件之需要保持合理比例
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">審查步驟 ①</span>📐 Rule 26(b)(1) 三大核心要件</span>
+            <span class="pill pill-green">現行法門檻</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>① 非特權資訊（Nonprivileged）：</strong>不屬於律師與委任人特權或工作成果保護之範疇。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>② 具備實質關聯性（Relevance）：</strong>與任何一方當事人之主張（Claim）或抗辯（Defense）具有關聯。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>③ 符合比例原則（Proportional）：</strong>開示請求必須符合個案之需要（Proportional to the needs of the case）。</div>
+              </li>
+            </ul>
+            <div class="callout callout-green" style="margin-top: 14px;">
+              <span>✓</span>
+              <div><strong>可證據性非必要：</strong>只要符合比例與關聯性，即使資訊本身在法庭不可採（Inadmissible），仍屬於可開示之範圍。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">審查步驟 ②</span>⚖️ 比例原則六大考量要素</span>
+            <span class="pill pill-blue">法官衡平權限</span>
+          </div>
+          <div class="card-body">
+            <div style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);">
+              法官在審查一項開示請求是否過當（Undue Burden）時，必須綜合衡平以下六點：
+            </div>
+            <ul class="point-list" style="margin-top: 8px;">
+              <li class="point-item"><span class="point-bullet"></span><div><strong>議題重要性：</strong>案件中牽涉之憲政、公益或法律爭點之重要性。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div><strong>爭議金額：</strong>案件繫屬標的之實際經濟利益與規模。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div><strong>資訊不對稱性：</strong>雙方當事人取得該資訊之客觀可及性與落差。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div><strong>當事人資源：</strong>雙方之財務、技術與承受訴訟負擔之能力。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div><strong>開示重要性：</strong>該開示對解決核心爭端所能產生之實質價值。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>負擔與利益衡量：</strong>滿足該開示所生之費用或負擔，是否顯著逾越可能獲得之利益。</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <span>🔄</span>
+        <div>
+          <strong>重大歷史分水嶺（2015 修法重要變革）：</strong>2015 年修正前，實務常用舊公式「任何可能引導出可採證據之資訊（Reasonably calculated to lead to the discovery of admissible evidence）」來無限延伸開示範圍。<strong>2015 年修正案已正式將此句刪除</strong>，並將「比例原則」直接提升為 Rule 26(b)(1) 核心定義要件，徹底終結利用開示成本壓迫對造和解的訴訟惡習！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請向學生強調 2015 年修正案的重大歷史意義！很多舊教科書或老律師口頭上還在講「reasonably calculated to lead to...」，這句話已經在 2015 年被正式刪除！如果在法庭上這樣引用，會被法官指正法條更新不及時。</p>
+        <p>2. 六大比例衡量因素中，最常打的是「資訊不對稱性（Information Asymmetry）」與「負擔大於利益（Burden vs. Benefit）」，尤其在面對巨量 ESI 取證時。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: 特權保護與律師工作成果豁免 -->
+    <section class="slide" id="slide-8" data-chapter="2">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 3 延伸】豁免防線 · 律師特權與工作成果保護</div>
+        <h2 class="slide-title">特權與工作成果保護：Discovery 的絕對紅線</h2>
+        <p class="slide-subtitle">
+          即使高度相關，法律仍給予特定資訊不可侵犯之豁免權，以保障委任信賴與律師防禦準備
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--brand-navy);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">防線 A・實體法</span>🛡️ 律師與委任人特權（絕對保護）</span>
+            <span class="pill pill-blue">普通法核心特權</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>保護本質：</strong>普通法歷史最悠久之特權，旨在鼓勵委任人向律師為完全坦誠之陳述。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>四大成立要件：</strong>
+                  <div style="font-size: 0.95rem; margin-top: 4px; color: var(--text-muted);">
+                    ① 存在委任人與合格法律專業人士之身分；② 在保密預期（Confidentiality）下進行；③ 溝通係為尋求或提供法律意見；④ 未被委任人拋棄（Waiver）。
+                  </div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>保護效力：</strong>絕對保護（Absolute Protection），法院不得因對造有急迫需要而命其開示。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-amber);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">防線 B・程序法</span>📝 律師工作成果豁免（分層保護）</span>
+            <span class="pill pill-amber">Rule 26(b)(3)</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>源流標竿判例：</strong><em>Hickman v. Taylor</em>, 329 U.S. 495 (1947)，禁止搭律師心智準備之便車。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>事實型工作成果（Fact Work-Product）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted);">為訴訟準備之客觀文件。屬「相對保護」，若他方能證明有 <strong>Substantial Need（實質需要）</strong> 且無法以合理手段另行取得，法院得命開示。</div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>意見型工作成果（Opinion Work-Product）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted);">包含律師之法律思考、心證推論、訴訟策略。享近乎「絕對保護」。</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 8px;">
+        <div class="card-title" style="margin-bottom: 8px;">
+          <span><span class="card-order-badge badge-warn">必備程序手續</span>📋 Rule 26(b)(5)(A) 特權清冊（Privilege Log）</span>
+          <span class="pill pill-red">嚴格程序要求</span>
+        </div>
+        <div class="card-body">
+          <p style="font-size: 0.98rem; margin-bottom: 6px;">
+            當事人主張特權扣留資料時，<strong>不得僅概括抗辯</strong>！必須製作 Privilege Log，逐筆註明文件日期、作者、收件人、副本收件人與內容性質（以不洩漏特權本身為限度描述），使他方與法院能客觀評估該主張是否成立。
+          </p>
+          <div style="font-size: 0.9rem; color: var(--status-red); font-weight: 600;">
+            ⚠️ 實務警告：未在法定期限內提供合規之 Privilege Log，法院得逕行認定該特權已遭「視為拋棄（Waiver）」！
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請強調 Privilege 與 Work Product 的層級不同：Privilege 是實體法特權，保護的是通訊行為（Communication）；Work Product 是程序法上的豁免（Immunity），保護的是準備材料（Materials prepared in anticipation of litigation）。</p>
+        <p>2. Privilege Log 在實務上常引起龐大爭議，因為上萬封 Email 逐一編目極耗費用，因此 2025 年修正案特別強化在 Rule 26(f) 階段就要協商 Privilege Log 的提交時間與形式（例如改採分類別 Categorical Log）。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 第四階段・五大開示工具戰略地圖 -->
+    <section class="slide" id="slide-9" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4】取證工具 · Rules 27–36 & 45 五大兵器戰略佈局</div>
+        <h2 class="slide-title">FRCP 五大核心開示工具之戰略佈局</h2>
+        <p class="slide-subtitle">
+          依序出擊、相輔相成：如何針對不同取證對象與訴訟目的，靈活搭配法規賦予的五大武器
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">工具 01</span>🗣️ 證言錄取 Depositions</span>
+            <span class="pill pill-blue">Rules 27–32</span>
+          </div>
+          <div class="card-body">
+            <p><strong>面對面口頭詢問並具結錄音/錄影</strong></p>
+            <ul class="point-list">
+              <li class="point-item"><span class="point-bullet"></span><div>適用對象：當事人及<strong>非當事人第三人</strong>。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div>戰略功能：取得即時證言、鎖定證人說詞、測試可信度與臨場應變。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div>法定限制：每方以 10 人為限、每人單日以 7 小時為原則。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">工具 02</span>📝 書面質詢 Interrogatories</span>
+            <span class="pill pill-blue">Rule 33</span>
+          </div>
+          <div class="card-body">
+            <p><strong>向對造當事人提出具結書面問卷</strong></p>
+            <ul class="point-list">
+              <li class="point-item"><span class="point-bullet"></span><div>適用對象：<strong>僅限訴訟當事人</strong>（Parties only）。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div>戰略功能：低成本取得特定客觀資訊（日期、地址、計算公式、證人名單）。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div>法定限制：包含子題（Subparts）以 <strong>25 題</strong> 為上限；30日內答覆。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">工具 03</span>📁 文件與 ESI 提出 Production</span>
+            <span class="pill pill-blue">Rule 34</span>
+          </div>
+          <div class="card-body">
+            <p><strong>請求提出實體文件、電子資訊與勘驗</strong></p>
+            <ul class="point-list">
+              <li class="point-item"><span class="point-bullet"></span><div>適用對象：當事人（第三人透過 Rule 45 傳票）。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div>戰略功能：獲取實質書證、Email、伺服器紀錄與 Metadata 元資料。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div>法定限制：須以「合理特定性」描述；30日內具體回應。</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card" style="padding: 20px 24px;">
+          <div class="card-title" style="margin-bottom: 8px;">
+            <span><span class="card-order-badge badge-contrast">工具 04</span>🩺 身心檢查 (Rule 35)</span>
+            <span class="pill pill-purple">法院命令專用</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.95rem; margin-bottom: 4px;"><strong>五大工具中唯一「必須先取得法院准許命令」之工具！</strong></p>
+            <div style="font-size: 0.93rem; color: var(--text-muted);">
+              要件極高：受檢人之身體或精神狀況必須成為案件實質爭執焦點（In Controversy），且聲請方須證明具備重大正當事由（Good Cause）。
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 20px 24px;">
+          <div class="card-title" style="margin-bottom: 8px;">
+            <span><span class="card-order-badge badge-flow">工具 05</span>✅ 自認請求 (Rule 36)</span>
+            <span class="pill pill-green">鎖定爭點利器</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size: 0.95rem; margin-bottom: 4px;"><strong>消除無謂爭端、簡化審判之終極武器！</strong></p>
+            <div style="font-size: 0.93rem; color: var(--text-muted);">
+              向對造請求承認事實之真實性或文書之真正。<strong>收受後 30 天內未具體答覆或異議者，依法「視為承認（Admitted）」</strong>，該事實將終局成立，無須再於法庭舉證！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>請引導聽眾理解實務操作的節奏感（Sequence）：</p>
+        <p>實務通常遵循「由廣至深」的順序：通常先發 Rule 33 Interrogatories 摸清底細 → 再發 Rule 34 索取關鍵合約與 Email → 拿到內部文件抓出破綻後，最後才安排 Rule 30 Deposition 當面對質給予致命一擊 → 審前再用 Rule 36 Requests for Admission 鎖定不用辯論的事實。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: 開示工具 ① 口頭錄取證言 Depositions -->
+    <section class="slide" id="slide-10" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 工具①】口頭錄取證言 · Rule 30 盤問與 30(b)(6) 組織證人</div>
+        <h2 class="slide-title">Rule 30 錄取證言（Depositions）：民訴攻防焦點</h2>
+        <p class="slide-subtitle">
+          在法庭外的宣誓作證：當面交叉盤問、全程逐字紀錄，證言具備在法庭採證之實質效力
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">操作面向 1</span>⚖️ 自然人證言法定門檻</span>
+            <span class="pill pill-blue">Rule 30</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>宣誓與官員：</strong>由合格法院速記官（Court Reporter）主持，證人宣誓具結，做偽證將受偽證罪處罰。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>人數與時間法定上限：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    原則上原告方或被告方<strong>合計以 10 人為限</strong>；重複詢問同一人須獲法院許可；每位證人<strong>單日以 7 小時為限</strong>（30(d)(1)）。
+                  </div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>異議提出之嚴格限制（30(c)(2)）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    律師異議必須「簡明扼要、不具誘導性（Concise and Nonargumentative）」。<strong>原則上證人異議後仍須回答</strong>；僅在維護特權、執行法院命令或聲請保護令三種例外下，律師方得指示證人不得回答！
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--brand-indigo);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">操作面向 2</span>🏢 Rule 30(b)(6) 法人組織證言</span>
+            <span class="pill pill-purple">法人訴訟利器</span>
+          </div>
+          <div class="card-body">
+            <p><strong>向公司、政府機關或法人組織取證的終極手段：</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>指明主題：</strong>發出通知方無須指定特定自然人，僅須以「合理特定性」列明預計詢問之主題事項。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>法人指定義務：</strong>被通知之法人有法定義務指定一位或數位代表人，就該法人<strong>「已知或合理可得（Known or reasonably available）」</strong>之資訊代表法人作證。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>證言效力拘束組織：</strong>該指定代表人之回答直接代表公司心證，在法庭上將直接拘束該法人！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue">
+        <span>📖</span>
+        <div>
+          <strong>法庭使用效力（Rule 32）：</strong>證言筆錄在審判中可用於彈劾證人（Impeachment）。若作證者為對造當事人，或證人死亡、居所超過法院 100 英里遠等無法到庭之情形，該證言筆錄可直接作為法庭實質證據（Substantive Evidence）！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 務必強調 Rule 30(c)(2) 禁止所謂「Coaching the witness」！律師不能在異議時發表長篇大論教證人怎麼回答，否則會遭到法院嚴厲懲處或負擔重開 Deposition 的所有費用。</p>
+        <p>2. Rule 30(b)(6) 是跨國公司訴訟中最厲害的武器。公司如果派一個什麼都不知道的證人去「一問三不知」，會被法院認定為未履行義務而遭受 Rule 37 制裁！</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 開示工具 ② 對當事人書面質詢 Interrogatories -->
+    <section class="slide" id="slide-11" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 工具②】對當事人書面質詢 · Rule 33 二十五題客觀取證</div>
+        <h2 class="slide-title">Rule 33 書面質詢（Interrogatories）：精準鎖定客觀事實</h2>
+        <p class="slide-subtitle">
+          向對造遞交書面問題，由其委任律師與當事人於法定 30 日內具結書面答覆
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">要件限制</span>⚙️ 25 題上限與答覆時效</span>
+            <span class="pill pill-red">25 題上限</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>題數上限（Rule 33(a)(1)）：</strong>含所有獨立子題（Discrete Subparts）在內，<strong>以 25 題為上限</strong>！超過者除非有當事人合意（Rule 29）或法院准許，對造有權拒絕回答。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>答覆期限與宣誓：</strong>收受後 <strong>30 天內</strong> 必須提出書面回答；回答者本人必須於回答文末<strong>簽名宣誓（Under Oath）</strong>，律師則須就異議部分簽署。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>具體異議原則（Rule 33(b)(4)）：</strong>任何異議必須指明具體理由。<strong>未於 30 日內及時提出異議者，依法視為放棄異議（Waived）</strong>！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">實務運用</span>💡 爭點特定與查閱業務紀錄</span>
+            <span class="pill pill-green">商業運用</span>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom: 14px;">
+              <div style="font-weight: 700; color: var(--brand-navy); margin-bottom: 4px;">🎯 爭點特定質詢（Contention Interrogatories）</div>
+              <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">
+                不僅能問事實，還能詢問對方「主張某項抗辯時所依據的具體事實與法律理論」，藉此逼迫對造在審前固定其訴訟爭點。
+              </div>
+            </div>
+
+            <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: 10px; padding: 14px;">
+              <div style="font-weight: 700; color: var(--brand-blue); margin-bottom: 4px;">📑 查閱業務紀錄之替代權（Rule 33(d)）</div>
+              <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;">
+                若回答質詢需進行繁重的資料統計，且<strong>雙方檢索該資料庫之負擔大致相當</strong>，被要求方得直接指定該業務紀錄或數據庫，提供對造查閱、檢索與複製，以此代作實質回答。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <span>⚠️</span>
+        <div>
+          <strong>實務攻防盲點：</strong>新手常試圖在一題內塞入 5 個小問（(a), (b), (c)...），以為只算一題。法院會實質審查該小題是否為「獨立子題（Discrete Subpart）」，若彼此獨立，每一子題均算作一題，一旦累計超過 25 題，多出的題目將全數無效！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請指出 Interrogatories 是由「律師」協助撰寫的，因此文字通常滴水不漏、充滿防禦性，很難直接問出驚人破綻；其最大價值在於查證「客觀事實（Dates, names of witnesses, calculation details）」。</p>
+        <p>2. 特別提醒 Rule 33(d)：這在涉及大數據或財務報表時非常常用，當事人不用自己花三個月算數據給對方，直接把報表開給對方自己去算即可。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: 開示工具 ③ 文件與電子資訊提出請求 -->
+    <section class="slide" id="slide-12" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 工具③】提出請求 · Rule 34 文件、電子資訊與元資料</div>
+        <h2 class="slide-title">Rule 34 文件、電子儲存資訊（ESI）與有形物之提出</h2>
+        <p class="slide-subtitle">
+          現代訴訟的勝負樞紐：請求對造交付內部郵件、伺服器備份、資料庫與進入現場勘驗
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">步驟 ① 提出與回應</span>📋 請求規格與 30 日期限</span>
+            <span class="pill pill-blue">Rule 34(b)</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>合理特定性（Reasonable Particularity）：</strong>請求人必須以合理特定性具體描述請求提出之個別項目或類別，不得漫無邊際發動通用摸底。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>30 日法定答覆期：</strong>收受後 <strong>30 天內</strong> 必須提出書面回應。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>異議須指明是否扣留（34(b)(2)(C)）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    2015 年修正案重大變更：當事人提出異議時，<strong>必須明確說明「是否因為該項異議而扣留了任何應提出之資料」</strong>，禁止含糊其辭！
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">步驟 ② 形式指定</span>💾 ESI 交付形式與元資料</span>
+            <span class="pill pill-green">2006/2015 規則</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>指定提出形式：</strong>請求方得在請求書中指明 ESI 提出的形式（如 原生格式 Native Format 或 PDF/TIFF）。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-blue);"></span>
+                <div><strong>對造之異議與反提議：</strong>被請求方若異議，必須表明其打算採用的提出形式。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>預設提出規則（Rule 34(b)(2)(E)）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    若雙方未合意且法院未命令，應以<strong>「通常業務運作保存形式（Usual course of business）」</strong>或<strong>「具合理可用性之形式（Reasonably usable form）」</strong>提出，且同一 ESI 無須提出多於一次。
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green">
+        <span>🔍</span>
+        <div>
+          <strong>元資料（Metadata）之戰略價值：</strong>在 E-Discovery 中，原生格式（Native File，如 .msg, .xlsx）內嵌了建立時間、修改軌跡、密件副本（BCC）等重要 Metadata。若將其轉印為紙本或靜態 PDF 交付，常被法院認定為「故意劣化檔案可用性」，構成嚴重程序爭端！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請向學生強調 34(b)(2)(C) 的 2015 修正：以前律師最喜歡寫「在不損及上述普遍異議下，我方同意提出...」，然後對方根本不知道你到底有沒有扣留文件。2015 年修法強制要求你說清楚：「本異議是否導致任何文件被扣留」。</p>
+        <p>2. Metadata（如 Excel 的計算公式、Word 的修訂歷程）往往是案件吸睛關鍵，這也是為什麼實務上爭取 Native Format 的原因。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: 開示工具 ④ 身心檢查與自認請求 -->
+    <section class="slide" id="slide-13" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 工具④⑤】身心檢查與自認 · Rules 35 & 36 終局爭點鎖定</div>
+        <h2 class="slide-title">Rule 35 身心檢查與 Rule 36 承認事實請求</h2>
+        <p class="slide-subtitle">
+          涉及身體隱私的嚴謹司法審查，以及鎖定無爭端事實、終結訴訟成本的自認機制
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--status-purple);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">法條 A</span>🩺 Rule 35 身心狀況檢查</span>
+            <span class="pill pill-purple">高門檻聲請</span>
+          </div>
+          <div class="card-body">
+            <p style="font-weight: 700; color: var(--brand-navy); margin-bottom: 8px;">五大工具中唯一不可直接由律師發出者！</p>
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-purple);"></span>
+                <div><strong>雙重嚴格門檻：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    ① <strong>In Controversy：</strong>受檢人之身體或精神狀況必須是案件中真正重大爭議所在（如人身傷害索賠鉅額精神賠償）；<br>
+                    ② <strong>Good Cause：</strong>聲請人必須向法院證明有「重大正當理由」，且無法以其他開示工具達成目的。
+                  </div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>檢查報告交付與特權交換（Rule 35(b)）：</strong>受檢人若請求交付檢查報告，他方即有權要求受檢人就其過去或未來所有相同狀況之醫療報告進行互惠揭露，受檢人之相關醫療特權視為拋棄！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-green);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">法條 B</span>✅ Rule 36 承認事實請求（自認效果）</span>
+            <span class="pill pill-green">爭點終結者</span>
+          </div>
+          <div class="card-body">
+            <p style="font-weight: 700; color: var(--brand-navy); margin-bottom: 8px;">極具殺傷力的審前爭點簡化機制：</p>
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>請求標的：</strong>請求對造承認事實、法律適用或文書之真實性。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>30 天未答覆即「視為承認」（36(a)(3)）：</strong>收受後 30 天內若未提出簽署之具體回答或異議，<strong>該事項在法律上自動視為承認！</strong></div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>終局拘束力（Rule 36(b)）：</strong>經承認之事項具有確定效力（Conclusively Established），非獲法院許可不得撤回或修改；法庭上無須再花費任何時間傳證人舉證！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-red">
+        <span>🚨</span>
+        <div>
+          <strong>實務致命殺招：</strong>許多粗心律師因忘記在 30 天內答覆 Rule 36 請求，導致案件關鍵責任事實（如「承認被告並無過失」或「承認原告已收妥貨款」）依法自動成立，隨後對造直接以此提出 Rule 56 簡易判決獲勝，造成無法彌補之執業疏失！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. Rule 35 案例如 <em>Schlagenhauf v. Holder</em>, 379 U.S. 104 (1964)，聯邦最高法院認定單純起訴或抗辯不必然使身心狀況「In Controversy」，必須有具體主張（例如原告主張車禍造成腦震盪永久喪失勞動能力）。</p>
+        <p>2. Rule 36 是每個美國訴訟律師心中的警鐘：30 天日曆必須標紅！逾期即視為承認，撤回門檻極高。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: 第五階段・非當事人取證傳票 (Rule 45) -->
+    <section class="slide" id="slide-14" data-chapter="3">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 外部取證】非當事人傳票 · Rule 45 司法傳喚與第三人保障</div>
+        <h2 class="slide-title">Rule 45 傳票制度：向非當事人第三人取證之法定途徑</h2>
+        <p class="slide-subtitle">
+          訴訟當事人之外的證人與外部機關：如何透過法院傳票（Subpoena）取證，並落實對第三人之特別保護
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">權限與核發</span>📜 Rule 45 傳票司法強制力</span>
+            <span class="pill pill-blue">司法傳喚權</span>
+          </div>
+          <div class="card-body">
+            <p><strong>向未列名為訴訟當事人之外部第三方取證之唯一合法手段：</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>三大傳票功能：</strong>① 命令到場作證（Deposition）；② 命令提出文件、ESI 或有形物；③ 命令准許進入勘驗不動產。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>由律師以法院官員身分核發：</strong>執業律師作為法院 Officer of Court，得直接開具傳票，具備強大司法強制力。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>不服之制裁（Rule 45(g)）：</strong>無正當理由怠於遵從合法送達之傳票者，法院得直接以<strong>藐視法庭（Contempt of Court）</strong>嚴懲！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-green);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">防禦與救濟</span>🛡️ 第三人過度負擔免除機制</span>
+            <span class="pill pill-green">衡平保障</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>防止過度負擔義務（Rule 45(d)(1)）：</strong>核發傳票之律師負有法定義務，必須採取合理步驟避免對受傳喚第三人造成 Undue Burden or Expense。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>撤銷或修改傳票（Motion to Quash, 45(d)(3)）：</strong>若傳票未給予合理準備時間、要求長途旅行超過 100 英里、洩漏商業秘密或造成過苛負擔，法院<strong>必須</strong>予以撤銷。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>第三人 ESI 保護（Rule 45(e)(1)(D)）：</strong>受傳喚之第三人<strong>無須提供</strong>因過重負擔或費用而屬於「無法合理取得（Not Reasonably Accessible）」之電子資料！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue">
+        <span>📌</span>
+        <div>
+          <strong>送達前預先通知（Prior Notice, Rule 45(a)(4)）：</strong>若傳票包含要求提出文件或勘驗，核發方在向該第三人送達傳票<strong>之前</strong>，必須先向案件的所有其他當事人送達通知與傳票副本，確保對造有足夠時間提出異議或聲請保護令！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請提醒學生注意 Rule 45(d)(1) 的費用補償責任：如果大企業律師濫用傳票騷擾無辜第三人，要求其交出幾十萬份文件，法院會強制命令發傳票的律師全額補償該第三人的律師費與數據檢索費。</p>
+        <p>2. 注意 2013 年修法：Rule 45 統一由繫屬法院（Court where action is pending）核發，簡化了跨管轄區的傳票管轄問題。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: 【E-Discovery 專題】雙層取得性與決策樹 -->
+    <section class="slide" id="slide-15" data-chapter="4">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 E-Discovery】雙層取得性 · Rule 26(b)(2)(B) 司法決策樹</div>
+        <h2 class="slide-title">Rule 26(b)(2)(B) 電子資訊雙層取得性與決策路徑</h2>
+        <p class="slide-subtitle">
+          面對 PB 級龐大巨量資料，聯邦民事訴訟如何區分「合理可得」與「難以取得」以平衡資訊權與成本
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Tier 1 -->
+        <div class="card" style="border-top: 4px solid var(--status-green);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">第 1 層級</span>🟢 合理可得之 ESI（原則開示）</span>
+            <span class="pill pill-green">原則開示</span>
+          </div>
+          <div class="card-body">
+            <p><strong>主動儲存媒體（Active Storage）：</strong>在日常業務運作中立即可供搜尋、檢索與讀取之電子資訊。</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div>典型媒介：雲端硬碟、在線伺服器硬碟、現役郵件伺服器、內部即時通訊紀錄。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div>法律效果：屬於常態開示範圍。<strong>由提供方自行負擔檢索與提出之全額費用</strong>。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="card" style="border-top: 4px solid var(--status-red);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-warn">第 2 層級</span>🔴 無法合理取得之 ESI（例外豁免）</span>
+            <span class="pill pill-red">例外豁免</span>
+          </div>
+          <div class="card-body">
+            <p><strong>非主動媒體（Inaccessible）：</strong>因過苛負擔或鉅額成本而無法在日常常規下檢索之電子媒體。</p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div>典型媒介：災難復原磁帶（Disaster Backup Tapes）、已碎片化刪除之殘留數據、過期淘汰之陳舊遺留系統（Legacy Data）。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div>法定抗辯：提供方證明具 Undue Burden or Cost，<strong>原則上免除開示義務</strong>！</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-tier flowchart decision card -->
+      <div class="card" style="margin-top: 10px; background: #FFFFFF;">
+        <div class="card-title" style="margin-bottom: 8px;">
+          <span>🌲 Rule 26(b)(2)(B) 兩階段司法決策樹路徑</span>
+          <span class="pill pill-blue">法官審理流程</span>
+        </div>
+        <div class="card-body">
+          <div style="display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: center; gap: 10px; text-align: center;">
+            <div style="background: var(--bg-card-subtle); border: 1px solid var(--border-card); border-radius: 10px; padding: 14px;">
+              <div style="font-weight: 700; color: var(--brand-navy); font-size: 0.95rem;">步驟 1：提供方舉證</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">提出技術日誌或專家證言，證明該來源具 Undue Burden/Cost 屬非合理取得。</div>
+            </div>
+            <div style="font-size: 1.2rem; color: var(--brand-blue); font-weight: 800;">➔</div>
+            <div style="background: var(--status-amber-bg); border: 1px solid var(--status-amber-border); border-radius: 10px; padding: 14px;">
+              <div style="font-weight: 700; color: #92400E; font-size: 0.95rem;">步驟 2：請求方證明 Good Cause</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">即便非合理取得，若證明有重大正當事由（如關鍵資訊別無他法可得），法院仍得強制命其開示！</div>
+            </div>
+            <div style="font-size: 1.2rem; color: var(--brand-blue); font-weight: 800;">➔</div>
+            <div style="background: var(--status-green-bg); border: 1px solid var(--status-green-border); border-radius: 10px; padding: 14px;">
+              <div style="font-weight: 700; color: #065F46; font-size: 0.95rem;">步驟 3：設定條件與費用移轉</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">法院依 26(b)(2)(C) 限制範圍，並得命請求方負擔部分或全部還原與檢索費用！</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 這頁是電子開示最經典的核心！請引用楊佩文碩論（來源 C）第 36–38 頁對 2006 修正案雙層結構的分析。</p>
+        <p>2. 注意：備份磁帶（Backup Tapes）是否一律屬於 Inaccessible？不是！如果企業是為了日常查閱而建立索引的備份，仍屬第一層；只有「純粹為了大樓火災災難復原、沒有檔案索引」的 Disaster Recovery Tapes，才屬於第二層。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: 【E-Discovery 專題】費用移轉七大考量 (Zubulake) -->
+    <section class="slide" id="slide-16" data-chapter="4">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 費用衡平】費用移轉 · Zubulake 七大考量要素實務</div>
+        <h2 class="slide-title">費用移轉（Cost-Shifting）與 Zubulake 七大考量要素</h2>
+        <p class="slide-subtitle">
+          打破「產出方自行負擔（Producer-Pays）」之美國常規：何時得命請求方掏錢分擔高昂還原成本？
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">判決要旨</span>🏛️ Zubulake 案雙層裁定原則</span>
+            <span class="pill pill-blue">216 F.R.D. 280 (S.D.N.Y. 2003)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>案件事實：</strong>原告控訴瑞銀性別歧視，要求開示存在於數十卷舊災難備份磁帶中之內部 Email。被告主張還原成本高達數十萬美元，要求原告全額支付。</p>
+            <div style="background: var(--bg-card-subtle); border-radius: 10px; padding: 14px; margin-top: 10px; border: 1px solid var(--border-card);">
+              <div style="font-weight: 700; color: var(--brand-navy); margin-bottom: 4px;">👨‍⚖️ Scheindlin 法官重大裁定原則：</div>
+              <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
+                ① <strong>第一層（合理可得）：</strong>適用常規，提供方自行付費，<strong>絕不移轉費用</strong>；<br>
+                ② <strong>第二層（無法合理取得）：</strong>始得啟動七項加權衡平要素，評估是否由請求方分擔費用。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">加權衡量</span>⚖️ 七項費用移轉考量因素</span>
+            <span class="pill pill-green">按重要性降冪排列</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list" style="font-size: 0.95rem;">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>1. 請求之針對性（最重要）：</strong>開示請求是否量身打造以獲取關鍵資訊。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>2. 可得資訊之可用性：</strong>資訊能否自其他成本較低之替代來源取得。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>3. 總成本相對於爭議金額：</strong>檢索成本相對於本案索賠總金額之比例。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>4. 當事人相對資源：</strong>雙方當事人承擔龐大費用之實際財務實力。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>5. 控制成本之能力：</strong>各方控制或降低開示成本之意願與誘因。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>6. 議題之重要性：</strong>案件所涉法律或公共利益問題之核心程度。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>7. 產出方之相對利益：</strong>該資訊提出對產出方自身是否具備任何潛在利用價值。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <span>⚠️</span>
+        <div>
+          <strong>取樣測試法（Sampling）：</strong>法官通常不會直接裁定全案費用移轉，而是先命提供方從少數磁帶（如 5 卷）進行「小規模抽樣還原」，檢驗其中是否真有致命證據，再依抽樣結果精確計算七項要素之分擔比例！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 本案出自紐約南區聯邦地方法院（S.D.N.Y.）Shira Scheindlin 法官，這是全美 E-Discovery 史上引用率最高的判決！</p>
+        <p>2. 注意：在 Zubulake 案中，法官最後裁定原告負擔 25% 的備份磁帶還原費用，被告負擔 75%；但對於還原後的「律師特權審查（Privilege Review）費用」，法官裁定一律由產出方自己承擔，不可移轉！</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: 【合規實務】訴訟保留義務與日常運作 (Litigation Hold) -->
+    <section class="slide" id="slide-17" data-chapter="4">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 合規防線】訴訟保留 · Litigation Hold 啟動時機與落實</div>
+        <h2 class="slide-title">訴訟保留義務（Litigation Hold）：企業保全之生死線</h2>
+        <p class="slide-subtitle">
+          法定保存義務何時啟動？如何暫停常規自動覆蓋銷毀，避免構成滅失證據（Spoliation）
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--status-red);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">步驟 ① 觸發條件</span>⏰ 預見訴訟即刻啟動</span>
+            <span class="pill pill-red">早於正式遞狀起訴</span>
+          </div>
+          <div class="card-body">
+            <p><strong>司法通用啟動標準：</strong></p>
+            <div style="background: var(--status-red-bg); border: 1px solid var(--status-red-border); border-radius: 10px; padding: 12px; margin: 10px 0; color: #991B1B; font-weight: 700;">
+              當一方當事人「知悉或應合理預見訴訟即將發生（Reasonably anticipates litigation）」之時點，法定證據保存義務立即全面啟動！
+            </div>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div>典型預見觸發點：收到律師正式警告函（Demand Letter）、政府突檢調查、重大工安意外、內部員工提出具體吹哨申訴。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><em>Convlove v. Compaq</em> (2004)：收受具體專利侵權指控信，保存義務即已成立，不可推諉起訴書尚未送達！</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--brand-indigo);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">步驟 ② 銜接落實</span>🛡️ 合規保留四大執行動作</span>
+            <span class="pill pill-green">實務標準作業程序</span>
+          </div>
+          <div class="card-body">
+            <ul class="point-list">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>① 全面盤點鎖定關鍵人員（Key Players）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted);">追蹤可能涉案或知悉決策歷程的所有員工與伺服器帳號。</div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--brand-indigo);"></span>
+                <div><strong>② 發布正式書面保留通知（Written Hold Notice）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted);">明確告知涉案員工「嚴禁刪除、轉移或修改任何相關 Email 及檔案」，並要求回簽確認已收悉。</div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>③ 介入 IT 暫停自動銷毀功能（Suspend Auto-Delete）：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted);">立即暫停日常信箱 30 天自動覆蓋、聊天紀錄輪替與磁帶重寫，改採後台依法留存（Legal Hold）。</div>
+                </div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>④ 持續監督與更新：</strong>律師必須定期向關鍵人員重申通知，確認新檔案或新進員工納入保存。</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-red">
+        <span>💥</span>
+        <div>
+          <strong>放任常規覆蓋之嚴重後果：</strong>在保存義務啟動後，如果企業放任 IT 系統的日常排程自動刪除郵件，法院<strong>不會</strong>認定這屬於「善意日常運作」，而會直接判定為「疏於採取合理措施」，構成毀損證據（Spoliation），面臨鉅額罰鍰或不利事實推定！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 這頁對企業法律顧問（In-house Counsel）與合規主管至關重要！請提醒：訴訟保留不是寄一封 Email 就沒事了，必須有「監督機制」。在 Zubulake V 判決中，瑞銀律師發了 Hold Notice，但沒有主動去跟 IT 確認有沒有暫停磁帶覆蓋，結果磁帶被洗掉，被法院重罰！</p>
+        <p>2. 請對照來源 C 第 48–52 頁 Treppel 案分析。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: 第六階段・特權不慎外流與挽回條款 (FRE 502) -->
+    <section class="slide" id="slide-18" data-chapter="4">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 4 特權挽回】疏忽外流救濟 · FRE 502(b) 不棄權與保護令</div>
+        <h2 class="slide-title">特權不慎外流（Inadvertent Disclosure）與 FRE 502</h2>
+        <p class="slide-subtitle">
+          面對百萬份電子信件開示，如何防止因疏忽漏審一份信件而導致全案特權「骨牌式拋棄」
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--status-red);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-warn">修法前困境</span>⚡ 普通法嚴格棄權主義</span>
+            <span class="pill pill-red">修法前困境</span>
+          </div>
+          <div class="card-body">
+            <p><strong>2008 年以前普通法之殘酷現實：</strong></p>
+            <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; margin-top: 8px;">
+              一旦特權文件不慎交給對造，哪怕只是律師在海量文件中看漏一眼，即構成<strong>「實體特權拋棄（Subject-Matter Waiver）」</strong>！不僅該文件喪失特權，連帶所有涉及該主題之其他未公開法律諮詢文件，對方皆可主張一併公開！
+            </div>
+            <div class="callout callout-red" style="margin-top: 14px;">
+              <span>💸</span>
+              <div>導致各方在提出前必須聘請成百上千名初級律師逐頁逐行審查，產生數百萬美元的驚人特權審閱成本。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-green);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">現代救濟</span>🛡️ FRE 502(b) 疏忽外流三大要件</span>
+            <span class="pill pill-green">不棄權救濟</span>
+          </div>
+          <div class="card-body">
+            <p><strong>2008 年《聯邦證據法》Rule 502 正式立法，確立疏忽洩漏不構成特權拋棄之三大法定要件：</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div><strong>① 非故意洩漏：</strong>外流確實純屬非自願、疏失（Inadvertent）。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div><strong>② 事前採合理預防措施：</strong>提出方事前已採取合理防範作為（如使用關鍵字篩選、專業 e-Discovery 審核軟體）。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div><strong>③ 事後及時糾正補救：</strong>一旦發現外流，立即採取果斷步驟，通知對造發動 Clawback 請求隔離銷毀。</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card" style="padding: 18px 22px;">
+          <div style="font-weight: 700; color: var(--brand-navy); font-size: 1.05rem; margin-bottom: 6px;">
+            🧲 Clawback Agreement（特權挽回協議）
+          </div>
+          <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+            當事人在 Rule 26(f) 會商時約定：若日後發現誤交特權資料，受通知方必須無條件立即歸還、隔離或銷毀，不得主張棄權。
+          </div>
+        </div>
+
+        <div class="card" style="padding: 18px 22px; border-left: 4px solid var(--brand-indigo);">
+          <div style="font-weight: 700; color: var(--brand-indigo); font-size: 1.05rem; margin-bottom: 6px;">
+            ⚖️ FRE 502(d) 司法保護命令（最強防護罩）
+          </div>
+          <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+            若僅由雙方私下約定 Clawback，在<strong>其他平行訴訟或州法院</strong>可能無效！由承審法官簽署 FRE 502(d) 命令，該「不棄權保護」將產生跨法院、對世生效之絕對保護力！
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. FRE 502 是美國國會罕見直接立法的聯邦證據法條文（一般是最高法院提出由國會默示通過，但涉及特權的必須由國會親自通過法案），這足以看出此問題對產業界造成的巨大負擔！</p>
+        <p>2. 強烈提醒：訴訟一開始，一定要請法官下達「FRE 502(d) Order」，這是最便宜又最強大的防護罩！</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: 第七階段・爭議解決與保護令 -->
+    <section class="slide" id="slide-19" data-chapter="5">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 5】爭端處理與救濟 · Rule 26(c) 保護令與 Rule 37(a) 強制命令</div>
+        <h2 class="slide-title">Rule 26(c) 保護令與 Rule 37(a) 強制命令聲請</h2>
+        <p class="slide-subtitle">
+          面對對造之惡意拖延或不合理騷擾：當事人如何請求法院介入裁決，並建立先行善意協商前置門檻
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--status-amber);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-contrast">防禦性動議</span>🛡️ Rule 26(c) 聲請保護令</span>
+            <span class="pill pill-amber">Rule 26(c)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>防禦性救濟：免受騷擾、難堪、壓迫或不當負擔</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-amber);"></span>
+                <div><strong>聲請門檻：</strong>聲請人必須證明具備 <strong>Good Cause（正當事由）</strong>。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet"></span>
+                <div><strong>法院保護措施多樣性：</strong>
+                  <div style="font-size: 0.93rem; color: var(--text-muted); margin-top: 4px;">
+                    ① 禁止開示；② 限縮開示條款（如限定時間或地點）；③ 指定以特定工具進行；④ 命令營業秘密必須以密封方式交付（Sealed）；⑤ 限制僅限雙方律師查閱（Attorneys' Eyes Only, AEO）。
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--status-blue);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">進攻性動議</span>🔨 Rule 37(a) 聲請強制命令</span>
+            <span class="pill pill-blue">Rule 37(a)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>進攻性救濟：對造無故拖延、拒不答覆或隱匿</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-blue);"></span>
+                <div><strong>適用情境：</strong>對造未為初始揭露、未出席證言錄取、對質詢拒絕回答、或提出規避答覆。</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-red);"></span>
+                <div><strong>規避視同未答（Rule 37(a)(4)）：</strong>不完整（Incomplete）或規避性（Evasive）的答覆，在法律上<strong>直接視為未答覆（Failure to disclose/answer）</strong>！</div>
+              </li>
+              <li class="point-item">
+                <span class="point-bullet" style="background: var(--status-green);"></span>
+                <div><strong>費用強制轉嫁原則（37(a)(5)(A)）：</strong>聲請若被准許，法院原則上<strong>必須命敗訴方支付聲請方因此支出之合理律師費用</strong>，除非未先協商或有重大正當理由！</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-red">
+        <span>🤝</span>
+        <div>
+          <strong>不可逾越之前置程序：先行善意協商認證（Meet & Confer Certification）：</strong>無論聲請 Rule 26(c) 保護令或 Rule 37(a) 強制命令，書狀內<strong>必須檢附切結證明</strong>，證明聲請人律師已主動以電話或面談方式與對造律師進行「善意協商（Confer in Good Faith）」，並在協商破裂後始行遞狀。未附協商證明者，法院得直接駁回動議！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請提醒學生：在美國聯邦法院，法官非常討厭當事人動不動就遞交 Motion to Compel 浪費司法資源。因此「Meet & Confer」證明必須非常詳盡（例主動打了三次電話、寄了兩封信、約了視訊，對方依然拒絕妥協）。</p>
+        <p>2. 注意 Rule 37(a)(5) 的「Fee-shifting（費用轉嫁）」規定：這不是可有可無的，法條用字是「must」，除非有特定例外，否則輸掉動議的一方就必須幫贏家買單律師費！</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: 違反開示義務之兩層制裁體系 -->
+    <section class="slide" id="slide-20" data-chapter="5">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 6】補充與制裁 · Rule 26(e) 補充義務與 Rule 37(b)-(d) 司法制裁</div>
+        <h2 class="slide-title">Rule 37 違反開示義務之制裁體系</h2>
+        <p class="slide-subtitle">
+          從命令費用負擔到直接核發缺席判決：聯邦法院維持程序正義的階梯式司法利齒
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--status-red);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-warn">層級 ① 違抗命令</span>💥 Rule 37(b)(2) 司法重懲五階梯</span>
+            <span class="pill pill-red">司法重懲階梯</span>
+          </div>
+          <div class="card-body">
+            <p><strong>當法院已核發 Discovery 命令，當事人仍拒不遵從時，法院得施加之處分：</strong></p>
+            <ul class="point-list" style="margin-top: 10px;">
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>① 視為事實成立（37(b)(2)(A)(i)）：</strong>命令將特定爭執事實直接視為對造勝訴成立。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>② 禁制特定主張或證據（ii）：</strong>禁止違規方提出特定抗辯，或禁止其在法庭提出特定證人。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>③ 剔除訴狀（Strike Pleadings, iii）：</strong>劃除全部或部分起訴狀或答辯狀。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>④ 訴訟終結終極制裁（v）：</strong><strong>直接駁回訴訟（Dismissal with prejudice）</strong>或直接對被告核發<strong>缺席判決（Default Judgment）</strong>！</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>⑤ 藐視法庭處罰（vii）：</strong>對違規者處以司法拘留或罰款。</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--brand-indigo);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">層級 ② 法定直罰</span>⚡ 自動排除法則與完全缺席處罰</span>
+            <span class="pill pill-blue">法條直接拘束</span>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom: 14px;">
+              <div style="font-weight: 700; color: var(--status-red); margin-bottom: 4px;">🚫 未揭露之自動排除機制（Rule 37(c)(1)）</div>
+              <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+                未依 Rule 26(a) 提供初始揭露、或未依 Rule 26(e) 及時補充之資訊或證人，<strong>直接喪失在法庭或動議中使用該證據之資格（Self-executing exclusion）</strong>，無須法院先下命令！
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-weight: 700; color: var(--brand-navy); margin-bottom: 4px;">🏃‍♂️ 完全缺席之直接制裁（Rule 37(d)）</div>
+              <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+                當事人若經合法通知，完全未出席 Deposition、或對書面質詢或提出請求「完全零答覆」，對造<strong>無須先聲請強制命令</strong>，得直接請求法院下達制裁處分！
+              </div>
+            </div>
+
+            <div style="background: var(--bg-card-subtle); border-radius: 8px; padding: 10px 14px; border: 1px solid var(--border-card);">
+              <div style="font-weight: 700; color: var(--brand-blue); font-size: 0.9rem;">✍️ 簽署不實之認證責任（Rule 26(g)）</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">
+                律師簽署之開示請求或答覆若不符合法律要件或出於騷擾目的，法院應強制命該律師個人支付罰款與律師費。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 強調美國法官對 Discovery 違規是「真開罰、下重手」！駁回訴訟與缺席判決是核武級別的制裁，通常需要證明當事人有 Willfulness（故意）、Bad Faith（惡意）或 Fault（重大過失）。</p>
+        <p>2. 注意 Rule 26(g) 是 Discovery 領域的 Rule 11！律師簽字就是保證這份開示符合比例且非出於騷擾，亂簽字律師自己要被罰錢。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: 電子證據滅失之兩階救濟架構 (Rule 37(e)) -->
+    <section class="slide" id="slide-21" data-chapter="5">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 6 ESI滅失】電子證據滅失救濟 · Rule 37(e) 兩階處分體系</div>
+        <h2 class="slide-title">Rule 37(e) 電子證據（ESI）滅失之兩階救濟架構</h2>
+        <p class="slide-subtitle">
+          終結各巡迴法院標準不一之混亂：因疏失滅失與故意滅失之嚴格雙層救濟門檻
+        </p>
+      </div>
+
+      <!-- Pre-conditions bar -->
+      <div class="card" style="padding: 16px 20px; background: var(--bg-card-subtle); margin-bottom: 8px;">
+        <div style="font-weight: 700; color: var(--brand-navy); margin-bottom: 4px;">
+          ⚖️ Rule 37(e) 啟動之三大前置要件（Threshold Inquiries）
+        </div>
+        <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">
+          ① 該 ESI 屬於因訴訟預期或進行中<strong>「依法本應妥善保存」</strong>者；<br>
+          ② 當事人因<strong>「未採取合理步驟（Failed to take reasonable steps）」</strong>致其滅失；<br>
+          ③ 該滅失之資料<strong>「無法藉由後續開示予以還原或替代（Cannot be restored or replaced）」</strong>。
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Tier 1 Remedies -->
+        <div class="card" style="border-top: 4px solid var(--status-amber);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-warn">處分層級 ①</span>🟡 受有損害 ➔ 不逾必要之補救</span>
+            <span class="pill pill-amber">Rule 37(e)(1)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>適用要件：</strong>資料滅失造成他方在案情主張或舉證上受有實質不利益（Prejudice），但<strong>未達「剝奪使用之惡意」</strong>。</p>
+            <div style="background: var(--status-amber-bg); border: 1px solid var(--status-amber-border); border-radius: 10px; padding: 14px; margin-top: 10px;">
+              <div style="font-weight: 700; color: #92400E; margin-bottom: 4px;">處分權限：不逾治癒損害之必要措施</div>
+              <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+                法院得命令採取<strong>「不逾必要限度（No greater than necessary）」</strong>之措施以彌補損害，例如：准許額外取證、命滅失方負擔補充取證費用、或准許在法庭提出該資料曾滅失之客觀事實。
+              </div>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--status-red); font-weight: 700; margin-top: 10px;">
+              ⚠️ 明文禁止：此階段法院絕對不得命不利事實推定或駁回訴訟！
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 2 Remedies -->
+        <div class="card" style="border-top: 4px solid var(--status-red);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step" style="color:var(--status-red); background:var(--status-red-bg); border-color:var(--status-red-border);">處分層級 ②</span>🔴 意圖剝奪 ➔ 推定不利或終結訴訟</span>
+            <span class="pill pill-red">Rule 37(e)(2)</span>
+          </div>
+          <div class="card-body">
+            <p><strong>適用要件：</strong>法院認定當事人具有<strong>「剝奪他方於訴訟中使用該資訊之主觀意圖（Intent to deprive）」</strong>（惡意銷毀、明知而抹除）。</p>
+            <div style="background: var(--status-red-bg); border: 1px solid var(--status-red-border); border-radius: 10px; padding: 14px; margin-top: 10px;">
+              <div style="font-weight: 700; color: #991B1B; margin-bottom: 4px;">處分權限：最嚴厲之極刑制裁</div>
+              <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.5;">
+                ① <strong>推定不利事實（Adverse Inference）：</strong>推定滅失之資訊對該當事人不利；<br>
+                ② <strong>指示陪審團（Jury Instruction）：</strong>強制指示陪審團「必須推定」該滅失資料對其不利；<br>
+                ③ <strong>直接終結訴訟：</strong>駁回起訴或核發缺席判決！
+              </div>
+            </div>
+            <div style="font-size: 0.9rem; color: var(--status-green); font-weight: 700; margin-top: 10px;">
+              ✓ 本項處分<strong>無須</strong>另外證明他方受有具體損害（Prejudice）。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請對比舊法：在 2015 年修正前，有些巡迴法院（如第二巡迴法院在 Residential Funding 案中）認為單純重大過失（Gross Negligence）就可以下達 Adverse Inference（不利推定）指示，造成企業極度恐慌，過度保存無效數據。</p>
+        <p>2. 2015 年新 Rule 37(e) 正式終結這項分歧：確立必須證明有「Intent to deprive（惡意剝奪意圖）」才能下不利推定指示！單純過失只能依 37(e)(1) 採取必要補救措施。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: 審前揭露與專家證人開示 -->
+    <section class="slide" id="slide-22" data-chapter="5">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【程序 7】專家與審前揭露 · Rule 26(a)(2) 專家報告與 26(a)(3) 證據清冊</div>
+        <h2 class="slide-title">Rule 26(a)(2) 專家證人與 Rule 26(a)(3) 審前終局揭露</h2>
+        <p class="slide-subtitle">
+          開庭前最後的排雷工作：專家書面鑑定報告的嚴格要求，與審判前 30 天的證據鎖定
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-top: 4px solid var(--brand-indigo);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-step">時限 ① 審判前 90 天</span>🔬 Rule 26(a)(2) 專家證人完整報告</span>
+            <span class="pill pill-blue">審判前 90 天</span>
+          </div>
+          <div class="card-body">
+            <p><strong>專門聘請作證之專家，必須檢附詳盡書面報告（Written Report）：</strong></p>
+            <ul class="point-list" style="margin-top: 8px;">
+              <li class="point-item"><span class="point-bullet"></span><div><strong>報告六大必備內容：</strong>① 完整意見與理由依據；② 依據之數據資料；③ 使用之圖表摘要；④ 過去 10 年發表之著作名冊；⑤ 過去 4 年曾出庭作證之案件名單；⑥ 本案受領之報酬計算。</div></li>
+              <li class="point-item"><span class="point-bullet"></span><div><strong>法定期限（26(a)(2)(D)）：</strong>除非法院另有命令，至少應於<strong>審判期日 90 天前</strong>提出；若純為反駁對方專家之證據，應於對方揭露後 30 天內提出。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-green);"></span><div><strong>草稿保護（26(b)(4)(B)）：</strong>2010 年修正案確立：專家報告之所有草稿，以及律師與專家之大部分溝通，受工作成果豁免保護！</div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--brand-navy);">
+          <div class="card-title">
+            <span><span class="card-order-badge badge-flow">時限 ② 審判前 30 天</span>🎯 Rule 26(a)(3) 最終證人與證物清冊</span>
+            <span class="pill pill-green">審判前 30 天</span>
+          </div>
+          <div class="card-body">
+            <p><strong>審判前 30 天，雙方必須交付開庭所有實體證據清冊：</strong></p>
+            <ul class="point-list" style="margin-top: 8px;">
+              <li class="point-item"><span class="point-bullet"></span><div><strong>名單三大項目：</strong>① 預計傳喚或可能傳喚之證人姓名地址；② 打算以證言筆錄（Deposition）替代到場之證人姓名與特定頁行；③ 預計於法庭提出之所有物證與文書清冊。</div></li>
+              <li class="point-item"><span class="point-bullet" style="background: var(--status-red);"></span><div><strong>14 天異議失權期（26(a)(3)(B)）：</strong>收受名單後 <strong>14 天內</strong>，對造必須提出對該證物或筆錄之可採性異議。<strong>未於 14 日內提出者，除 FRE 402/403 關聯性外，其餘異議視為完全放棄！</strong></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green">
+        <span>🏁</span>
+        <div>
+          <strong>零伏擊（No Ambush）終極落實：</strong>至此階段，案件在審判中可能出現的所有證人、書證、專家論點已全數封存鎖定。未列於 26(a)(3) 名單中之證據，除純粹用於現場彈劾（Solely for impeachment）之外，審判時一律嚴格禁止提出！
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 請注意非受聘專家（如原告的主治醫師）：主治醫師作證時不屬於專門受聘專家，依 26(a)(2)(C) 不需要提出詳盡報告，只需說明預期證言摘要。</p>
+        <p>2. 審前 30 天與 14 天異議是法庭開打前的最後防線，未提出異議就視為放棄（FRE 402/403 除外）。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 23: 民事 Discovery vs. 刑事 Discovery 制度對比 -->
+    <section class="slide" id="slide-23" data-chapter="6">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【跨領域對照】民事 vs 刑事 · FRCP 與 Brady 規則之制度比較</div>
+        <h2 class="slide-title">民事 Discovery vs. 刑事 Discovery：兩套完全不同的憲政邏輯</h2>
+        <p class="slide-subtitle">
+          援引殷玉龍檢察官研究：探討為何民事追求全面透明，而刑事開示卻受到憲法人身自由與特權之嚴格限制
+        </p>
+      </div>
+
+      <div class="compare-container">
+        <div class="compare-col" style="border-top: 4px solid var(--brand-blue);">
+          <div class="compare-header">
+            <span style="color: var(--brand-navy);">🏛️ 聯邦民事訴訟 Discovery</span>
+            <span class="pill pill-blue">FRCP Rules 26–37</span>
+          </div>
+          <ul class="point-list">
+            <li class="point-item"><span class="point-bullet" style="background: var(--brand-blue);"></span><div><strong>法源依據：</strong>《Rules Enabling Act》（28 U.S.C. §§ 2072–2074）所制定之程序法規。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--brand-blue);"></span><div><strong>開示範圍：</strong>極度寬廣。凡相關且符合比例之非特權事項，一律原則強制開示。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--brand-blue);"></span><div><strong>對等雙向義務：</strong>原告與被告負有實質完全對等之揭露義務。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--brand-blue);"></span><div><strong>強大取證工具：</strong>享有強制的口頭證言錄取（Deposition）與對當事人書面質詢（Interrogatories）。</div></li>
+          </ul>
+        </div>
+
+        <div class="compare-col" style="border-top: 4px solid var(--status-amber);">
+          <div class="compare-header">
+            <span style="color: var(--status-amber);">⚖️ 聯邦刑事訴訟 Discovery</span>
+            <span class="pill pill-amber">Fed. R. Crim. P. 16</span>
+          </div>
+          <ul class="point-list">
+            <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div><strong>憲法正當法律程序：</strong>憲法第 5/14 修正案 Due Process；<em>Brady v. Maryland</em> (1963)。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div><strong>開示範圍嚴格受限：</strong>無通用廣泛開示；旨在防止證人受威脅恐嚇或偽證勾串。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div><strong>極度不對等義務：</strong>檢方負有 <strong>Brady 義務</strong>（主動揭露有利於被告之重大事證）；被告享有憲法第 5 修正案<strong>不自證己罪特權</strong>，開示義務極少。</div></li>
+            <li class="point-item"><span class="point-bullet" style="background: var(--status-amber);"></span><div><strong>禁止常態 Deposition：</strong>刑事程序原則上<strong>不容許</strong>雙方律師進行民事式的口頭證言盤問！</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber" style="margin-top: 14px;">
+        <span>⚠️</span>
+        <div>
+          <strong>學術規範嚴格警告：</strong>殷玉龍文章（來源 B）屬刑事資料，探討檢方之 Brady 規則與 Jencks Act（18 U.S.C. § 3500 證人陳述保護），<strong>絕對不得用以直接解釋或替代民事 FRCP 條文</strong>；在此列出旨在建立比較法視野，彰顯民事程序高度重視商業透明與雙向誠信的獨特性。
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>1. 這頁體現了專案 CLAUDE.md 第 3.1 條「不同來源觀點分開呈現」的要求：清楚點出民刑開示的本質不同。</p>
+        <p>2. 請向聽眾說明：刑事不開放像民事那樣自由 Deposition 的主要原因，是為了保護證人安全，避免黑幫或嫌犯在開庭前去堵證人串供。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 24: 課堂互動測驗與實務情境演練 -->
+    <section class="slide" id="slide-24" data-chapter="6">
+      <div class="slide-header-box">
+        <div class="slide-kicker">【實戰檢驗】隨堂案例演練 · 訴訟保留與特權挽回實務測驗</div>
+        <h2 class="slide-title">課堂互動測驗：實務經典合規情境剖析</h2>
+        <p class="slide-subtitle">
+          點選選項即時檢驗學習成效，並由系統提供專業判例依據詳解
+        </p>
+      </div>
+
+      <!-- Quiz 1 -->
+      <div class="quiz-card" id="quiz-1">
+        <div class="quiz-question">
+          <span class="pill pill-blue">案例 1</span>
+          <span>某跨國科技公司收到專利權人寄送之「正式律師警告信（Cease & Desist Letter）」，警告信具體指控其特定產品侵權並限定 14 日內回覆否則起訴。法務主管應採取之第一步最適作為為何？</span>
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(1, 0, false)">
+            <span>A. 既然對方尚未向聯邦地方法院遞交正式訴狀，尚未立案前無任何證據保存義務，應抓緊時間將產品原始碼與內部郵件徹底清理。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(1, 1, false)">
+            <span>B. 暫時按兵不動，等收到法院正式送達傳票與起訴書後，於 30 日內再評估是否需要保存資料。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(1, 2, true)">
+            <span>C. 依 <em>Convlove v. Compaq</em> (2004)，此警告信已使訴訟具「合理預見性」，法定保存義務立即啟動；應立即向關鍵員工發出書面 Hold Notice 並通知 IT 暫停相關自動刪除覆蓋。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(1, 3, false)">
+            <span>D. 立即向法院聲請 Rule 26(c) 保護令，請求豁免一切開示義務。</span>
+            <span>➔</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback-1"></div>
+      </div>
+
+      <!-- Quiz 2 -->
+      <div class="quiz-card" id="quiz-2">
+        <div class="quiz-question">
+          <span class="pill pill-purple">案例 2</span>
+          <span>律師在交付 50 萬封 ESI 電子郵件給對造後，驚覺其中混入了一份由內部法律顧問撰寫之法律風險評估機密備忘錄。依現行法規，該如何有效主張權利避免特權喪失？</span>
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-option" onclick="checkQuiz(2, 0, false)">
+            <span>A. 依普通法嚴格棄權主義，文件既已送達對方手中，特權已不可逆地永久拋棄，無計可施。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(2, 1, true)">
+            <span>B. 依 FRE 502(b) 及 Rule 26(b)(5)(B)，只要該外流屬非故意且事前已採合理預防，應立即通知對造說明特權依據並發出 Clawback 要求隔離返還，依法不構成特權拋棄。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(2, 2, false)">
+            <span>C. 逕自駭入對造伺服器將該郵件永久遠端刪除。</span>
+            <span>➔</span>
+          </button>
+          <button class="quiz-option" onclick="checkQuiz(2, 3, false)">
+            <span>D. 等到開庭當天，再當場向法官提出口頭突擊異議。</span>
+            <span>➔</span>
+          </button>
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback-2"></div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿重點提要】</strong></p>
+        <p>此頁測驗旨在引導課堂互動！請讓台下同學舉手作答：</p>
+        <p>測驗 1 再次強調「保存義務早於起訴」的觀念；測驗 2 鞏固 FRE 502 與 Clawback Notice 的實際操作程序。</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 25: 結論、實務心法與 Q&A -->
+    <section class="slide" id="slide-25" data-chapter="6">
+      <div class="slide-header-box" style="text-align: center; margin-top: 20px;">
+        <div class="slide-kicker">【結語與 Q&A】實務心法綜整 · Discovery 核心原則與研討</div>
+        <h2 class="slide-title" style="font-size: 2.8rem; margin: 14px 0;">美國民事訴訟 Discovery 實戰致勝金律</h2>
+        <p class="slide-subtitle" style="margin: 0 auto 24px auto; max-width: 850px;">
+          證據開示絕非單純的文件複印，而是一場交織著資訊戰、預算控制與司法心理學的立體博弈
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card" style="text-align: center; padding: 22px;">
+          <div style="font-size: 2.2rem; margin-bottom: 8px;">🛡️</div>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-step">心法 01</span>防禦先於進攻</div>
+          <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
+            預見訴訟即刻下達 Litigation Hold，暫停常規輪替覆蓋。善用 FRE 502(d) 司法保護令，築牢特權不棄權防線。
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center; padding: 22px;">
+          <div style="font-size: 2.2rem; margin-bottom: 8px;">⚖️</div>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-flow">心法 02</span>比例重於規模</div>
+          <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
+            牢記 2015 修法宗旨，開示必須與案件需要符合比例。面對巨量 ESI 取證，善用取樣測試與 Zubulake 費用移轉制約。
+          </div>
+        </div>
+
+        <div class="card" style="text-align: center; padding: 22px;">
+          <div style="font-size: 2.2rem; margin-bottom: 8px;">🎯</div>
+          <div style="font-weight: 700; font-size: 1.15rem; color: var(--brand-navy); margin-bottom: 6px;"><span class="card-order-badge badge-warn">心法 03</span>時效決定勝敗</div>
+          <div style="font-size: 0.93rem; color: var(--text-muted); line-height: 1.6;">
+            嚴守 21/14/30 天關鍵時限。Rule 36 自認請求逾期即視為承認；異議未及時具體指明視同放棄，慎防致命疏失。
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="background: #FFFFFF; text-align: center; padding: 20px; border: 1px dashed var(--brand-blue);">
+        <div style="font-size: 1.15rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 4px;">
+          💬 Open for Discussion / Q&A 研討時間
+        </div>
+        <div style="font-size: 0.95rem; color: var(--text-muted);">
+          感謝聆聽！隨時可利用本網頁上方的章節按鈕、總覽索引（快捷鍵 <kbd>O</kbd>）回顧任意法條或案例圖解。
+        </div>
+      </div>
+
+      <div class="speaker-note-content" style="display:none;">
+        <p><strong>【講稿總結致詞】</strong></p>
+        <p>非常感謝大家的參與。今天我們從 Rule 1 的立法初衷出發，完整走完了 7 大程序里程碑、5 大取證武器，並剖析了 E-Discovery 的經典判決。</p>
+        <p>希望這套架構能為大家在面對美國複雜民事訴訟、跨國取證與企業內部合規時，提供最堅實明晰的實戰導航地圖！現在開放現場提問。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Presentation Footer Controls -->
+  <footer>
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span class="current" id="current-slide-num">1</span>
+        <span>/</span>
+        <span id="total-slides-num">25</span>
+      </div>
+      <div class="footer-hints">
+        <span>翻頁：<kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd></span>
+        <span>講稿：<kbd>N</kbd></span>
+        <span>總覽：<kbd>O</kbd></span>
+        <span>全螢幕：<kbd>F</kbd></span>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="nav-arrow-btn" id="prev-btn" onclick="prevSlide()" title="上一張 (Left Arrow)">◀</button>
+      <button class="nav-arrow-btn" id="next-btn" onclick="nextSlide()" title="下一張 (Right Arrow)">▶</button>
+    </div>
+  </footer>
+
+  <!-- Speaker Notes Side Drawer -->
+  <div id="speaker-notes-panel">
+    <div class="notes-header">
+      <div class="notes-title">📝 講師演講講稿與補充註記</div>
+      <button class="notes-close-btn" onclick="toggleSpeakerNotes()">✕</button>
+    </div>
+    <div class="notes-content" id="speaker-notes-container"></div>
+  </div>
+
+  <!-- Overview Modal (Grid View) -->
+  <div id="overview-modal">
+    <div class="overview-header">
+      <div class="overview-title">🗂️ 幻燈片全覽與快速檢索</div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <input type="text" class="overview-search" id="overview-search-input" placeholder="🔍 搜尋投影片標題或法條 (如: 26, 37, Zubulake)..." oninput="filterOverviewCards()">
+        <button class="control-btn" onclick="toggleOverview()">✕ 關閉總覽</button>
+      </div>
+    </div>
+    <div class="overview-grid" id="overview-grid-container"></div>
+  </div>
+
+  <script>
+    // Core Presentation Logic
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    document.getElementById('total-slides-num').innerText = totalSlides;
+
+    function updatePresentation() {
+      slides.forEach((slide, idx) => {
+        const slideNum = idx + 1;
+        if (slideNum === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Progress bar
+      const progressPercent = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+      document.getElementById('progress-bar').style.width = progressPercent + '%';
+
+      // Counter
+      document.getElementById('current-slide-num').innerText = currentSlide;
+
+      // Nav buttons state
+      document.getElementById('prev-btn').disabled = (currentSlide === 1);
+      document.getElementById('next-btn').disabled = (currentSlide === totalSlides);
+
+      // Chapter buttons
+      const currentChapter = slides[currentSlide - 1].getAttribute('data-chapter');
+      document.querySelectorAll('.nav-chapter-btn').forEach((btn, idx) => {
+        if (idx + 1 == currentChapter) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update speaker notes
+      updateSpeakerNotes();
+
+      // Scroll top
+      slides[currentSlide - 1].scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updatePresentation();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updatePresentation();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updatePresentation();
+        closeOverview();
+      }
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'n' || e.key === 'N') {
+        toggleSpeakerNotes();
+      } else if (e.key === 'o' || e.key === 'O') {
+        toggleOverview();
+      } else if (e.key === 'Escape') {
+        closeOverview();
+        closeSpeakerNotes();
+      }
+    });
+
+    // Speaker Notes
+    function updateSpeakerNotes() {
+      const activeSlide = slides[currentSlide - 1];
+      const noteEl = activeSlide.querySelector('.speaker-note-content');
+      const container = document.getElementById('speaker-notes-container');
+      if (noteEl) {
+        container.innerHTML = noteEl.innerHTML;
+      } else {
+        container.innerHTML = '<p style="color: #64748b; font-style: italic;">本張投影片暫無補充筆記。</p>';
+      }
+    }
+
+    function toggleSpeakerNotes() {
+      const panel = document.getElementById('speaker-notes-panel');
+      const btn = document.getElementById('btn-notes');
+      panel.classList.toggle('open');
+      btn.classList.toggle('active');
+    }
+
+    function closeSpeakerNotes() {
+      document.getElementById('speaker-notes-panel').classList.remove('open');
+      document.getElementById('btn-notes').classList.remove('active');
+    }
+
+    // Fullscreen
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.error(err));
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // Overview Grid
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overview-grid-container');
+      grid.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const slideNum = idx + 1;
+        const titleEl = slide.querySelector('.slide-title');
+        const subtitleEl = slide.querySelector('.slide-subtitle');
+        const titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' ') : `投影片 ${slideNum}`;
+        const snippetText = subtitleEl ? subtitleEl.innerText : '';
+
+        const card = document.createElement('div');
+        card.className = `overview-card ${slideNum === currentSlide ? 'active' : ''}`;
+        card.onclick = () => goToSlide(slideNum);
+
+        card.innerHTML = `
+          <div class="overview-card-num">SLIDE ${String(slideNum).padStart(2, '0')}</div>
+          <div class="overview-card-title">${titleText}</div>
+          <div class="overview-card-snippet">${snippetText}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overview-modal');
+      if (modal.classList.contains('open')) {
+        closeOverview();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+        document.getElementById('overview-search-input').focus();
+      }
+    }
+
+    function closeOverview() {
+      document.getElementById('overview-modal').classList.remove('open');
+    }
+
+    function filterOverviewCards() {
+      const query = document.getElementById('overview-search-input').value.toLowerCase();
+      const cards = document.querySelectorAll('.overview-card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(query) ? 'flex' : 'none';
+      });
+    }
+
+    // Quiz Explanations
+    const quizExplanations = {
+      1: {
+        correct: "🎉 答對了！非常正確！依據 <em>Convlove v. Compaq</em> (2004)，當事人一旦收到具體專利警告信，即已達到「合理預期訴訟即將發生」的門檻，法定保全義務立即啟動！必須立即向關鍵員工發出正式書面 Hold Notice 並知會 IT 凍結自動覆蓋功能。若私自刪除檔案將直接構成 Spoliation 毀棄證據，面臨嚴厲制裁！",
+        wrong: "❌ 答案不正確。請注意：在美國訴訟中，保全義務的啟動早於正式遞狀起訴！只要達到「合理預期即將發生訴訟」（如收到律師警告信），放任系統覆蓋或刪除信件即構成惡意毀棄證據（Spoliation）。選項 C 才是最佳合規實務！"
+      },
+      2: {
+        correct: "🎉 答對了！非常精準！這正是 2008 年《聯邦證據法》Rule 502(b) 的重大革新。在面對巨量 ESI 開示時，只要揭露係屬非故意且事前已採取合理預防措施，在發現後及時通知對方主張 Clawback，依法不會導致特權放棄！",
+        wrong: "❌ 答案不正確。在 2008 年 FRE 502 修正前，普通法確實存在「嚴格棄權」的爭議；但現行法 FRE 502(b) 已明確保護非故意疏忽洩漏，只要及時發出 Clawback 通知要求返還，即不會喪失特權！正確答案是 B。"
+      }
+    };
+
+    function checkQuiz(quizId, optionIndex, isCorrect) {
+      const container = document.getElementById(`quiz-${quizId}`);
+      const options = container.querySelectorAll('.quiz-option');
+      const feedback = document.getElementById(`quiz-feedback-${quizId}`);
+
+      options.forEach((opt, idx) => {
+        opt.classList.remove('correct', 'wrong');
+        if (idx === optionIndex) {
+          opt.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+      });
+
+      feedback.className = `quiz-feedback show ${isCorrect ? 'callout-green' : 'callout-red'}`;
+      feedback.innerHTML = isCorrect ? quizExplanations[quizId].correct : quizExplanations[quizId].wrong;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePresentation();
+    });
+  </script>
+</body>
+</html>

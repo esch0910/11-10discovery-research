@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki LLM → Graph 式投影片｜整體工作流程圖</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #FAF8F5;
+    color: #1a1a2e;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin-bottom: 6px;
+    letter-spacing: 0.03em;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b7a8d;
+    margin-bottom: 48px;
+    letter-spacing: 0.05em;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── Trigger Row ── */
+  .trigger-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+
+  .trigger {
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+    border: 2px solid;
+    position: relative;
+  }
+  .trigger.blue  { background:#D6EAF8; border-color:#2E86C1; color:#1a3a5c; }
+  .trigger.green { background:#D5F5E3; border-color:#1E8449; color:#0d4a28; }
+  .trigger.red   { background:#FADBD8; border-color:#C0392B; color:#5a1010; }
+
+  /* ── Arrow ── */
+  .arrow {
+    width: 2px;
+    background: #bcc5d0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .arrow.short { height: 32px; }
+  .arrow.med   { height: 48px; }
+
+  .arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid #bcc5d0;
+  }
+
+  .arrow-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    color: #6b7a8d;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* ── Node ── */
+  .node {
+    width: 100%;
+    max-width: 620px;
+    border-radius: 14px;
+    padding: 18px 24px;
+    border: 2px solid;
+    position: relative;
+  }
+
+  .node.default { background:#fff; border-color:#cdd5df; }
+  .node.llm     { background:#EAF3FB; border-color:#2E86C1; }
+  .node.qc      { background:#EAF3FB; border-color:#2E86C1; }
+  .node.human   { background:#FEF9E7; border-color:#D4AC0D; }
+  .node.output  { background:#F0F9F4; border-color:#1E8449; }
+  .node.deploy  { background:#F5F0FB; border-color:#7D3C98; }
+
+  .node-icon { font-size: 1.2rem; margin-right: 8px; }
+
+  .node-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .node-body {
+    font-size: 0.8rem;
+    color: #3a4a5c;
+    line-height: 1.65;
+  }
+
+  .node-body .tag {
+    display: inline-block;
+    background: #E8EEF5;
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin: 2px 3px 2px 0;
+    font-size: 0.75rem;
+    color: #2c3e50;
+    font-weight: 500;
+  }
+
+  /* ── Diamond (Decision) ── */
+  .diamond-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 620px;
+    position: relative;
+  }
+
+  .diamond {
+    width: 300px;
+    height: 90px;
+    background: #FEF9E7;
+    border: 2.5px solid #D4AC0D;
+    transform: rotate(0deg);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #7d5a00;
+    padding: 10px 20px;
+    line-height: 1.5;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    width: 320px;
+    height: 110px;
+  }
+
+  /* ── Branch Split ── */
+  .branch {
+    display: flex;
+    width: 100%;
+    max-width: 680px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 0;
+    gap: 12px;
+    position: relative;
+  }
+
+  .branch-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: #bcc5d0;
+  }
+
+  .branch-arm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .branch-arm .arm-label {
+    font-size: 0.72rem;
+    color: #6b7a8d;
+    font-weight: 500;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .branch-arm .arm-node {
+    width: 100%;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    color: #1a3a5c;
+    text-align: center;
+    line-height: 1.5;
+    border: 1.5px solid;
+  }
+  .arm-node.skip { background:#D5F5E3; border-color:#1E8449; color:#0d4a28; font-weight:600; }
+  .arm-node.redo { background:#FADBD8; border-color:#C0392B; color:#5a1010; font-weight:600; }
+  .arm-node.ok   { background:#D5F5E3; border-color:#1E8449; color:#0d4a28; font-weight:600; }
+
+  /* ── Merge lines (visual only) ── */
+  .merge-note {
+    font-size: 0.72rem;
+    color: #9aaabb;
+    text-align: center;
+    margin: 2px 0 2px;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: center;
+    margin-top: 48px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1.5px solid #dde3ea;
+    border-radius: 12px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: #3a4a5c;
+  }
+  .legend-dot {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 2px solid;
+    flex-shrink: 0;
+  }
+
+  /* ── Trigger merge lines (decorative) ── */
+  .trigger-merge {
+    display: flex;
+    width: 100%;
+    max-width: 620px;
+    position: relative;
+    height: 50px;
+    margin: 0;
+  }
+  .trigger-merge svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .final {
+    border-radius: 999px;
+    padding: 12px 36px;
+    background: #D5F5E3;
+    border: 2.5px solid #1E8449;
+    color: #0d4a28;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 0;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9aaabb;
+    text-align: center;
+    margin: 8px 0 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Wiki LLM 專案 → Graph 式投影片</h1>
+<p class="subtitle">整體工作流程圖｜Wiki LLM Discovery Research Project</p>
+
+<div class="flow">
+
+  <!-- ══ TRIGGERS ══ -->
+  <div class="section-label">觸發條件</div>
+  <div class="trigger-row">
+    <div class="trigger blue">🔄 觸發一<br>新資料加入 sources/</div>
+    <div class="trigger green">✏️ 觸發二<br>教學需求改變</div>
+    <div class="trigger red">⚖️ 觸發三<br>FRCP 法規修訂</div>
+  </div>
+
+  <!-- merge lines -->
+  <div class="trigger-merge">
+    <svg viewBox="0 0 620 50" preserveAspectRatio="none">
+      <!-- Trigger 1 → 資料讀取 -->
+      <line x1="155" y1="0" x2="310" y2="50" stroke="#bcc5d0" stroke-width="2"/>
+      <!-- Trigger 2 → 大綱生成 (branch off later, shown as dashed) -->
+      <line x1="310" y1="0" x2="310" y2="50" stroke="#bcc5d0" stroke-width="2" stroke-dasharray="5,3"/>
+      <!-- Trigger 3 → 法規偵測 -->
+      <line x1="465" y1="0" x2="310" y2="50" stroke="#bcc5d0" stroke-width="2"/>
+      <!-- arrowhead -->
+      <polygon points="303,43 310,52 317,43" fill="#bcc5d0"/>
+    </svg>
+  </div>
+
+  <!-- ══ 法規偵測 (only for Trigger 3) ══ -->
+  <div style="width:100%;max-width:620px;display:flex;justify-content:flex-end;margin-bottom:4px;">
+    <div class="node default" style="max-width:280px;border-color:#C0392B;background:#FDF2F2;">
+      <div class="node-title"><span class="node-icon">🔍</span>AI 自動偵測法規變動</div>
+      <div class="node-body">
+        比對現行 FRCP 條文版本<br>
+        標記異動的 <span class="tag">Rule 編號</span> 與 <span class="tag">條文內容</span><br>
+        → 彙整差異摘要後進入資料讀取
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;width:100%;max-width:620px;padding-right:70px;">
+    <div class="arrow short" style="height:20px;"></div>
+  </div>
+
+  <!-- ══ 資料讀取 ══ -->
+  <div class="section-label">資料輸入層</div>
+  <div class="node default" style="border-color:#2E86C1;">
+    <div class="node-title"><span class="node-icon">📂</span>資料讀取層</div>
+    <div class="node-body">
+      <span class="tag">sources／PDF 原文</span> <span class="tag">database／Markdown 索引</span><br>
+      雙軌同時餵入 LLM，確保原始法條與結構化知識交叉對照
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ LLM 結構化 ══ -->
+  <div class="node llm">
+    <div class="node-title"><span class="node-icon">🤖</span>LLM 結構化處理</div>
+    <div class="node-body">
+      抽取 <span class="tag">法條節點</span> <span class="tag">程序關係</span> <span class="tag">爭點分類</span> <span class="tag">Rule 對應</span><br>
+      輸出：結構化知識圖譜草稿，作為大綱生成的輸入
+    </div>
+  </div>
+  <div class="arrow short" style="position:relative;">
+    <span class="arrow-label" style="left:14px;">AI 自動比對</span>
+  </div>
+
+  <!-- ══ 大綱比對 decision ══ -->
+  <div class="section-label">大綱比對</div>
+  <div style="display:flex;width:100%;max-width:620px;gap:12px;align-items:flex-start;">
+    <!-- Left: 無影響 branch -->
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+      <div class="arm-node skip" style="font-size:0.76rem;">✅ 無影響<br>（僅細節更新）<br>→ 直接進入逐頁設計</div>
+      <div class="arrow med"></div>
+    </div>
+
+    <!-- Center: diamond -->
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1.4;padding-top:0;">
+      <div style="font-size:0.76rem;font-weight:600;color:#7d5a00;background:#FEF9E7;border:2px solid #D4AC0D;border-radius:10px;padding:14px 10px;text-align:center;line-height:1.6;width:100%;">
+        📊 AI 比對現有大綱<br>
+        <span style="font-size:0.7rem;font-weight:400;color:#9a8020;">新資料 / 法規異動<br>是否影響模組結構？</span>
+      </div>
+      <div class="arrow short"></div>
+    </div>
+
+    <!-- Right: 有影響 branch -->
+    <div style="display:flex;flex-direction:column;align-items:center;flex:1;">
+      <div class="arm-node redo" style="font-size:0.76rem;">⚠️ 有影響<br>（需修訂大綱）<br>→ 進入大綱生成</div>
+      <div class="arrow med"></div>
+    </div>
+  </div>
+
+  <!-- 觸發二插入點 -->
+  <div style="width:100%;max-width:620px;display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+    <div style="flex:1;height:2px;background:#D5F5E3;border-top:2px dashed #1E8449;"></div>
+    <div style="font-size:0.72rem;color:#1E8449;font-weight:600;white-space:nowrap;">✏️ 觸發二 插入點</div>
+    <div style="flex:1;height:2px;background:#D5F5E3;border-top:2px dashed #1E8449;"></div>
+  </div>
+
+  <!-- ══ 大綱生成 ══ -->
+  <div class="section-label">規劃層</div>
+  <div class="node default" style="border-color:#5b8dd9;">
+    <div class="node-title"><span class="node-icon">📋</span>大綱生成／修訂</div>
+    <div class="node-body">
+      六大模組・24 頁架構・各頁 Graph 類型規劃<br>
+      <span class="tag">節點清單</span> <span class="tag">箭頭邏輯</span> <span class="tag">法條配置</span> <span class="tag">演講稿結構</span>
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ 人工審核 ══ -->
+  <div class="node human">
+    <div class="node-title"><span class="node-icon">👤</span>人工審核大綱 ── 唯一人工介入點</div>
+    <div class="node-body">
+      由使用者確認模組架構、頁數配置與教學重點是否符合需求<br>
+      <span style="color:#C0392B;font-weight:600;">✘ 需修改</span> → 回到大綱生成　　<span style="color:#1E8449;font-weight:600;">✔ 確認通過</span> → 繼續下一步
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ 逐頁設計 ══ -->
+  <div class="section-label">Graph 生成層</div>
+  <div class="node llm">
+    <div class="node-title"><span class="node-icon">📐</span>逐頁 Graph 設計</div>
+    <div class="node-body">
+      AI 依大綱逐頁生成：<span class="tag">節點</span> <span class="tag">箭頭</span> <span class="tag">法條標籤</span> <span class="tag">演講者備忘稿</span><br>
+      處理各頁 Graph 類型（流程圖・決策樹・時間軸・對比圖）
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ AI 品管 ══ -->
+  <div class="node qc">
+    <div class="node-title"><span class="node-icon">🤖</span>AI 三層品管驗證</div>
+    <div class="node-body">
+      <span class="tag">① 法律層</span> Rule 編號・條文引用正確性<br>
+      <span class="tag">② 圖形層</span> 箭頭邏輯・節點前後一致性<br>
+      <span class="tag">③ 視覺層</span> 對比度 WCAG AA・字體規格・留白
+    </div>
+  </div>
+  <div class="arrow short" style="position:relative;">
+    <span class="arrow-label" style="left:14px;">未通過 → 回到逐頁設計</span>
+  </div>
+
+  <!-- ══ HTML 生成 ══ -->
+  <div class="section-label">輸出層</div>
+  <div class="node output">
+    <div class="node-title"><span class="node-icon">🛠️</span>HTML／CSS／SVG 生成</div>
+    <div class="node-body">
+      純原生實作・無 CDN 依賴・離線可用<br>
+      <span class="tag">鍵盤快捷鍵</span> ← → N O F　<span class="tag">演講者備忘稿抽屜</span> N 鍵
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ 五路徑部署 ══ -->
+  <div class="node deploy">
+    <div class="node-title"><span class="node-icon">📤</span>五路徑同步部署</div>
+    <div class="node-body">
+      <span class="tag">docs/presentation.html</span>
+      <span class="tag">database/discovery_presentation.html</span><br>
+      <span class="tag">website/index.html</span>
+      <span class="tag">美國民事訴訟_教學簡報.html</span>
+      <span class="tag">docs/index.html 側欄連結</span>
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ GitHub Pages ══ -->
+  <div class="node deploy">
+    <div class="node-title"><span class="node-icon">🚀</span>GitHub Pages 部署</div>
+    <div class="node-body">
+      <span class="tag">git add</span> <span class="tag">git commit</span> <span class="tag">git push main</span><br>
+      靜態站自動發布，docs/ 目錄作為 Pages 根目錄
+    </div>
+  </div>
+  <div class="arrow short"></div>
+
+  <!-- ══ 完成 ══ -->
+  <div class="final">✅ 完成</div>
+
+</div>
+
+<!-- ══ Legend ══ -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#D6EAF8;border-color:#2E86C1;"></div>觸發一：新資料</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#D5F5E3;border-color:#1E8449;"></div>觸發二：教學需求</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FADBD8;border-color:#C0392B;"></div>觸發三：法規修訂</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#EAF3FB;border-color:#2E86C1;"></div>AI 自動處理</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FEF9E7;border-color:#D4AC0D;"></div>人工審核（唯一）</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#F0F9F4;border-color:#1E8449;"></div>輸出／部署</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#F5F0FB;border-color:#7D3C98;"></div>GitHub Pages</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki LLM 網站介面架構示意圖（UI Mockup Preview）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 30px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .header {
+    text-align: center;
+    max-width: 900px;
+    margin-bottom: 24px;
+  }
+  .header h1 {
+    font-size: 1.6rem;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .header p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+  }
+
+  /* Browser Chrome Wrapper */
+  .browser-mockup {
+    width: 100%;
+    max-width: 1100px;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Browser Header Bar */
+  .browser-bar {
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #f59e0b; }
+  .dot-green { background: #10b981; }
+  .browser-url {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: #475569;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Website Main Layout */
+  .web-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 640px;
+    background: #ffffff;
+    color: #1e293b;
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .site-brand {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-brand span {
+    font-size: 0.72rem;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .nav-group-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #475569;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-item.active {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 600;
+  }
+  .nav-item:hover {
+    background: #f1f5f9;
+  }
+  .pill-action {
+    margin-top: auto;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Right Main Content Area */
+  .content {
+    padding: 32px 40px;
+    overflow-y: auto;
+    background: #FAF8F5;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2563eb;
+    background: #dbeafe;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+  }
+  .hero-desc {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  /* 4 Pillars Card Grid */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .card-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    transition: all 0.2s;
+  }
+  .card-box:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px -2px rgba(0,0,0,0.05);
+  }
+  .card-icon {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  .card-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 4px;
+  }
+  .card-author {
+    font-size: 0.75rem;
+    color: #2563eb;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .card-text {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.45;
+  }
+
+  /* Interactive Graph Mockup Section */
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .badge-live {
+    font-size: 0.7rem;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .graph-container {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    overflow-x: auto;
+  }
+  .g-step {
+    flex: 1;
+    min-width: 110px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .g-step.active {
+    background: #eff6ff;
+    border-color: #3b82f6;
+  }
+  .g-step-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 2px;
+  }
+  .g-step-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2px;
+  }
+  .g-step-rule {
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+  .g-arrow {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  /* Annotation Callout */
+  .preview-note {
+    margin-top: 24px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    max-width: 1100px;
+  }
+  .preview-note strong {
+    color: #38bdf8;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🖥️ Discovery Wiki LLM 網站介面示意圖</h1>
+  <p>這是您部署到 GitHub Pages 後，使用者透過瀏覽器看到的完整網站外觀架構</p>
+</div>
+
+<div class="browser-mockup">
+  <!-- Top Address Bar -->
+  <div class="browser-bar">
+    <div class="browser-dots">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+    </div>
+    <div class="browser-url">
+      🔒 https://username.github.io/discovery-research/
+    </div>
+  </div>
+
+  <!-- Layout Area -->
+  <div class="web-layout">
+    
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="site-brand">
+        ⚖️ Discovery Wiki
+        <span>FRCP</span>
+      </div>
+
+      <div>
+        <div class="nav-group-title">知識庫導覽</div>
+        <a class="nav-item active" href="#home">🏠 首頁與體系全景</a>
+        <a class="nav-item" href="#flow">🗺️ 審前程序路線圖</a>
+        <a class="nav-item" href="#rules">📜 FRCP Rules 26–37</a>
+        <a class="nav-item" href="#cases">🏛️ 經典與標竿案例庫</a>
+      </div>
+
+      <div>
+        <div class="nav-group-title">四大研究維度</div>
+        <a class="nav-item" href="#hickok">📊 賽局與資訊價值 (Hickok)</a>
+        <a class="nav-item" href="#managerial">⚖️ 管理主義與實體法 (Wolff)</a>
+        <a class="nav-item" href="#culture">🤝 開示文化與常規 (Beerdsen)</a>
+        <a class="nav-item" href="#taiwan">🇹🇼 台灣法實踐轉化 (蔡志宏)</a>
+      </div>
+
+      <div class="pill-action">
+        🖥️ 教學簡報模式 ↗
+      </div>
+    </aside>
+
+    <!-- Right Main Interactive Content -->
+    <main class="content">
+      <span class="hero-tag">Wiki LLM Knowledge Base</span>
+      <h1 class="hero-title">美國聯邦民事訴訟證據開示程序</h1>
+      <p class="hero-desc">以 FRCP 第 26 至 37 條為成文核心，結合賽局博弈、司法管理主義、開示文化及台灣本土實務轉化之跨領域研究體系。</p>
+
+      <!-- Section: Interactive Timeline Graph -->
+      <div class="section-title">
+        <span>審前七大程序 Graph 全景路線</span>
+        <span class="badge-live">互動式節點</span>
+      </div>
+
+      <div class="graph-container">
+        <div class="g-step">
+          <div class="g-step-badge">程序 1</div>
+          <div class="g-step-title">開示前會議</div>
+          <div class="g-step-rule">Rule 26(f)</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step">
+          <div class="g-step-badge">程序 2</div>
+          <div class="g-step-title">排程與管理</div>
+          <div class="g-step-rule">Rule 16(b)</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step">
+          <div class="g-step-badge">程序 3</div>
+          <div class="g-step-title">強制初始開示</div>
+          <div class="g-step-rule">Rule 26(a)(1)</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step active">
+          <div class="g-step-badge">程序 4</div>
+          <div class="g-step-title">六大取證工具</div>
+          <div class="g-step-rule">Rules 30–36</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step">
+          <div class="g-step-badge">程序 5</div>
+          <div class="g-step-title">爭端與命令</div>
+          <div class="g-step-rule">Rule 37(a)</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step">
+          <div class="g-step-badge">程序 6</div>
+          <div class="g-step-title">制裁與失權</div>
+          <div class="g-step-rule">Rule 37(b)-(e)</div>
+        </div>
+        <div class="g-arrow">➔</div>
+        <div class="g-step">
+          <div class="g-step-badge">程序 7</div>
+          <div class="g-step-title">終局審前會議</div>
+          <div class="g-step-rule">Rule 16(e)</div>
+        </div>
+      </div>
+
+      <!-- Section: 4 Pillars Cards -->
+      <div class="section-title" style="margin-top:28px;">
+        <span>跨學科研究專題矩陣</span>
+      </div>
+
+      <div class="grid-4">
+        <div class="card-box">
+          <div class="card-icon">📈</div>
+          <div class="card-name">訴訟賽局與資訊價值 (VOI)</div>
+          <div class="card-author">Robert L. Hickok (2026)</div>
+          <div class="card-text">將訴訟定義為動態決策樹與實質選擇權，以資訊能否改變決策重塑 Rule 26(b)(1) 比例原則。</div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-icon">🏛️</div>
+          <div class="card-name">管理型司法與實體法政策</div>
+          <div class="card-author">Issacharoff (2023) / Wolff (2013)</div>
+          <div class="card-text">探討法官從消極仲裁到積極管理的演進，以及《規則授權法》禁止程序侵害實體權益之界限。</div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-icon">👥</div>
+          <div class="card-name">開示文化與無法律之秩序</div>
+          <div class="card-author">Edith Beerdsen (2023)</div>
+          <div class="card-text">揭示開示日常 99% 由律師非正式常規主導，分析內外行律師的資訊不對等與制度公開性危機。</div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-icon">🇹🇼</div>
+          <div class="card-name">台灣民事與營業秘密本土轉化</div>
+          <div class="card-author">蔡志宏 & 鄭煜賢 (2025)</div>
+          <div class="card-text">化解無體性與舉證偏在，將美法 6 大工具轉化為民訴 305/344 條及智審法 35 條之攻防手冊。</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="preview-note">
+  💡 <strong>說明：</strong> 本示意圖展示了 Wiki LLM 靜態網頁（<code>docs/index.html</code>）的經典雙欄響應式佈局：左側為<strong>全域章節導覽</strong>與<strong>「一鍵切換至教學簡報模式」</strong>捷徑；右側上方為<strong>互動式七大程序 Graph 流程圖</strong>，下方為<strong>跨學科核心文獻的專題卡片矩陣</strong>。
+</div>
+
+</body>
+</html>
